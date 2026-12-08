@@ -4,25 +4,19 @@ import { getLevel } from '../domain/program/program'
 import { formatLocalDate } from '../lib/date'
 
 export function HomePage() {
-  const { state, level, workout, isLoading } = useTrainingData()
+  const { state, workout, events, isLoading } = useTrainingData()
 
-  if (isLoading) return <p className="muted">Cargando...</p>
+  if (isLoading) return <p className="body-md muted">Cargando...</p>
 
   if (state.status === 'NO_TEST') {
     return (
-      <section className="home-page">
-        <div className="home-intro">
-          <p className="eyebrow">EL PRIMER PASO</p>
-          <h2 className="home-title">Cada repetición<br /><span>cuenta.</span></h2>
-          <p className="home-subtitle">Un plan a tu medida empieza con una referencia real. Lo demás es constancia.</p>
-        </div>
-        <div className="card home-start-card">
-          <span className="home-index">01 <span>/ 03</span></span>
-          <p className="eyebrow">PUNTO DE PARTIDA</p>
-          <h3 className="section-title">Encuentra tu nivel</h3>
-          <p className="muted">Haz el máximo de flexiones seguidas con buena forma. Con ese número recibirás tu primera sesión.</p>
-          <div className="actions">
-            <Link className="button primary" to="/test">Hacer test inicial <span aria-hidden="true">↗</span></Link>
+      <section className="stack">
+        <div className="card elev-2">
+          <p className="label-sm text-accent mb-3">Empieza aquí</p>
+          <h2 className="headline-lg text-on-surface">Test inicial</h2>
+          <p className="body-md muted mt-2">Haz el máximo de flexiones seguidas con buena forma. Con ese número se asigna tu nivel.</p>
+          <div className="mt-6">
+            <Link className="btn-primary elev-3 label-lg" to="/test">Hacer test inicial</Link>
           </div>
         </div>
       </section>
@@ -31,117 +25,95 @@ export function HomePage() {
 
   if (state.status === 'MAINTENANCE') {
     return (
-      <section className="home-page">
-        <div className="home-intro">
-          <p className="eyebrow">NUEVA ETAPA</p>
-          <h2 className="home-title">La constancia<br /><span>es la meta.</span></h2>
-          <p className="home-subtitle">Has construido una base sólida. Ahora toca mantenerla.</p>
-        </div>
-        <div className="card home-start-card">
-          <span className="home-index">60+ <span>/ COMPLETADO</span></span>
-          <p className="eyebrow">PROGRAMA COMPLETADO</p>
-          <h3 className="section-title">Has llegado al mantenimiento</h3>
-          <p className="muted">Completaste el nivel 60+. Puedes seguir entrenando con la rutina de mantenimiento.</p>
-          <div className="actions">
-            <Link className="button secondary" to="/historial">Ver historial</Link>
-            <Link className="button ghost" to="/test">Repetir test</Link>
+      <section className="stack">
+        <div className="card elev-success">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <p className="label-sm text-success-text">Mantenimiento</p>
+            <span className="inline-flex min-h-[28px] items-center rounded-full border border-[rgba(34,197,94,0.35)] bg-[rgba(34,197,94,0.10)] px-3 text-[12px] font-semibold text-success-text">MANTENIMIENTO</span>
+          </div>
+          <h2 className="headline-lg text-on-surface">Programa completado</h2>
+          <p className="body-md muted mt-2">Completaste el nivel 60+. Sigue con la rutina de mantenimiento.</p>
+          <div className="mt-6 flex gap-3">
+            <Link className="btn-secondary label-lg" to="/historial">Ver progreso</Link>
+            <Link className="btn-ghost label-lg" to="/test">Repetir test</Link>
           </div>
         </div>
       </section>
     )
   }
 
-  const blocked = !state.canTrainToday
   const levelData = state.levelId ? getLevel(state.levelId) : null
   const total = levelData?.workouts.length ?? 0
   const workoutIndex = levelData && workout ? levelData.workouts.findIndex((item) => item.id === workout.id) : -1
   const position = workoutIndex >= 0 ? workoutIndex + 1 : 0
-  const progress = total > 0 && position > 0 ? (position / total) * 100 : 0
+  const blocked = !state.canTrainToday
+  const lastSession = [...events].reverse().find((e) => e.kind === 'session')
+  const seriesPreview = workout?.sets.map((s) => s.type === 'amrap' ? `${s.min_reps}+` : `${s.reps}`).join(' · ') ?? ''
 
   return (
-    <section className="home-page">
-      <div className="home-intro">
-        <div>
-          <p className="eyebrow">TU ENTRENAMIENTO · HOY</p>
-          <h2 className="home-title">Un día más<br /><span>fuerte.</span></h2>
-        </div>
-        <div className="level-stamp">
-          <span className="level-stamp-label">NIVEL ACTUAL</span>
-          <strong>{level?.label ?? state.levelId}</strong>
-        </div>
-      </div>
-
-      <div className="home-dashboard">
-        <article className="session-card">
-          <div className="session-card-top">
-            <p className="session-kicker"><span className="live-dot" /> SIGUIENTE SESIÓN</p>
-            <span className="session-attempt">INTENTO <b className="num">{state.attempt}</b></span>
+    <section className="stack">
+      <div className={blocked ? 'card elev-1 border-warning/35' : 'card elev-2'} style={blocked ? { borderColor: 'rgba(245,158,11,0.35)' } : undefined}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="label-sm text-on-surface-variant">Sesión <span className="num">{position}</span> de <span className="num">{total}</span></p>
+            <h2 className="headline-lg text-on-surface mt-2">{workout?.id}</h2>
           </div>
-          <div className="session-title-wrap">
-            <span className="session-number num">{workout?.day ?? position}<span className="session-number-unit">/ {total || '—'}</span></span>
-            <div className="session-title-copy">
-              <p className="session-label">SESIÓN</p>
-              <h3>{workout?.id ?? 'Preparada'}</h3>
-            </div>
-          </div>
-          <div className="session-progress">
-            <div className="session-progress-head">
-              <span>Progreso del nivel</span>
-              <strong className="num">{position} <span>/ {total}</span></strong>
-            </div>
-            <div className="progress-track" aria-label={`Sesión ${position} de ${total}`}>
-              <div className="progress-fill" style={{ width: `${progress}%` }} />
-            </div>
-          </div>
-          {blocked && state.availableFrom ? (
-            <p className="session-status status-rest">
-              <span className="status-icon" aria-hidden="true">↗</span>
-              Descanso recomendado hasta <strong>{formatLocalDate(state.availableFrom)}</strong>
-            </p>
+          {!blocked ? (
+            <span className="inline-flex min-h-[28px] items-center rounded-full border border-[rgba(34,197,94,0.35)] bg-[rgba(34,197,94,0.10)] px-3 text-[12px] font-semibold text-success-text">Disponible hoy</span>
           ) : (
-            <p className="session-status status-ready">
-              <span className="status-icon" aria-hidden="true">✓</span>
-              Recuperado y listo para entrenar
-            </p>
+            <span className="inline-flex min-h-[28px] items-center rounded-full border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.10)] px-3 text-[12px] font-semibold text-warning-text">Descanso</span>
           )}
-          <div className="session-footer">
-            <Link className="button primary session-cta" to="/hoy">
-              {blocked ? 'Ver sesión' : 'Empezar sesión'} <span aria-hidden="true">↗</span>
-            </Link>
-            <span className="session-motto">EL PROGRESO<br />NO SE PAUSA.</span>
-          </div>
-        </article>
+        </div>
 
-        <aside className="workout-card">
-          <div className="workout-card-heading">
-            <p className="eyebrow">EN FOCO</p>
-            <span className="workout-level">{level?.id}</span>
-          </div>
-          <h3>Tu sesión,<br />sin ruido.</h3>
-          <p className="workout-description">El plan está hecho. Tú solo tienes que empezar.</p>
-          {workout && (
-            <div className="workout-metrics">
-              <div className="workout-metric">
-                <span className="metric-value num">{workout.sets.length}</span>
-                <span className="metric-label">SERIES</span>
-              </div>
-              <div className="workout-metric">
-                <span className="metric-value num">{workout.rest_seconds}<small>s</small></span>
-                <span className="metric-label">DESCANSO</span>
-              </div>
-              <div className="workout-metric">
-                <span className="metric-value num">{workout.planned_reps_min}</span>
-                <span className="metric-label">REPS MÍN.</span>
-              </div>
-            </div>
-          )}
-          <Link className="workout-link" to="/hoy">Ver el entrenamiento <span aria-hidden="true">→</span></Link>
-        </aside>
+        <div className="segmented mt-4" aria-label={`Progreso del ciclo: sesión ${position} de ${total}`}>
+          {Array.from({ length: total }).map((_, i) => {
+            const n = i + 1
+            const cls = n < position ? 'segmented-bar is-done' : n === position ? 'segmented-bar is-current' : 'segmented-bar'
+            return <div key={n} className={cls} />
+          })}
+        </div>
+
+        <div className="mt-6">
+          <p className="label-sm text-on-surface-variant">Series objetivo</p>
+          <p className="stat-lg num text-on-surface mt-2">{seriesPreview}</p>
+          <p className="body-md muted mt-3">Descanso entre series: <span className="num text-on-surface">{workout?.rest_seconds}s</span></p>
+        </div>
+
+        {blocked && state.availableFrom && (
+          <p className="body-md mt-4" style={{ color: '#FBBF24' }}>
+            Descansa hasta el {formatLocalDate(state.availableFrom)}.
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-col gap-3">
+          <Link className={blocked ? 'btn-secondary label-lg w-full' : 'btn-primary elev-3 label-lg'} to="/hoy">
+            {blocked ? 'Ver sesión' : 'Empezar sesión'}
+          </Link>
+          <Link className="btn-ghost label-lg w-full" to="/test">Repetir test</Link>
+        </div>
       </div>
 
-      <div className="home-bottomline">
-        <span>HECHO A TU MEDIDA</span>
-        <span>UNA SESIÓN A LA VEZ <i aria-hidden="true">✳</i></span>
+      <div className="card elev-1">
+        <p className="label-sm text-on-surface-variant">Descanso tras completar</p>
+        <p className="headline-md text-on-surface mt-2"><span className="num">{workout?.rest_after_days}</span> {workout?.rest_after_days === 1 ? 'día' : 'días'} antes de la siguiente sesión</p>
+        <p className="body-md muted mt-2">Si fallas la sesión, también respetas este descanso.</p>
+      </div>
+
+      <div className="card elev-1">
+        <p className="label-sm text-on-surface-variant">Última sesión</p>
+        {lastSession && lastSession.kind === 'session' ? (
+          <div className="mt-2 flex items-start justify-between gap-4">
+            <div>
+              <p className="headline-md text-on-surface"><span className="num">{lastSession.workoutId}</span></p>
+              <p className="body-md muted mt-1">{formatLocalDate(lastSession.date)}</p>
+            </div>
+            <span className={lastSession.passed ? 'text-[14px] font-semibold text-success-text' : 'text-[14px] font-semibold text-error-text'}>
+              {lastSession.passed ? 'Superada' : 'Repetir'}
+            </span>
+          </div>
+        ) : (
+          <p className="body-md muted mt-2">Aún no hay sesiones registradas.</p>
+        )}
       </div>
     </section>
   )
