@@ -1,24 +1,25 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { useTrainingData } from './hooks'
 
 export function Layout() {
   const { state, level } = useTrainingData()
+  const isHome = useLocation().pathname === '/'
   const levelLabel = level?.label ?? (state.levelId ? `Nivel ${state.levelId}` : 'Sin nivel')
 
   return (
     <div className="canvas-bg min-h-screen bg-surface">
-      <div className="app-shell">
-        <div>
-          <header className="topbar">
-            <div>
-              <p className="eyebrow">Rutina</p>
-              <h1 className="headline-lg text-on-surface">Flexiones</h1>
-            </div>
-            <div className="pill-level num">{levelLabel}</div>
-          </header>
-          <main>
-            <Outlet />
-          </main>
+      <div className={isHome ? 'app-shell home-shell' : 'app-shell'}>
+        <div className="app-content">
+          {!isHome && (
+            <header className="topbar">
+              <div>
+                <p className="eyebrow">Rutina</p>
+                <h1 className="headline-lg text-on-surface">Flexiones</h1>
+              </div>
+              <div className="pill-level num">{levelLabel}</div>
+            </header>
+          )}
+          {isHome ? <Outlet /> : <main><Outlet /></main>}
         </div>
 
         <nav className="bottom-nav" aria-label="Navegación principal">
