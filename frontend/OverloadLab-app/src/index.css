@@ -243,6 +243,17 @@
   .today-dock { z-index: 20; }
   .today-dock .btn-primary { @apply gap-2; }
 
+  .test-page { @apply flex min-h-[calc(100vh-40px)] flex-col; }
+  .test-header { @apply flex items-center justify-between gap-2 px-4 pt-4 pb-2; }
+  .test-brand { @apply flex min-w-0 items-center gap-2 text-accent; }
+  .test-main { @apply flex flex-1 flex-col justify-center gap-6 px-4 py-6; }
+  .test-intro { @apply flex flex-col gap-2; }
+  .test-counter { @apply flex flex-col items-center gap-3 p-6; }
+  .test-stepper { @apply flex w-full items-center justify-between gap-4; }
+  .test-level-card { @apply flex flex-col gap-2 p-4; }
+  .test-dock { z-index: 20; }
+  .test-dock .btn-primary { @apply gap-2; }
+
   .input {
     @apply min-h-[56px] w-full rounded-[12px] border border-outline-variant bg-surface-container-low px-4 text-[20px] font-semibold text-on-surface placeholder:text-[#64748B];
     font-variant-numeric: tabular-nums lining-nums;
