@@ -223,6 +223,26 @@
   .set-reps-hero { font-family: var(--font-display); font-size: 64px; line-height: 64px; letter-spacing: -1.2px; font-weight: 800; font-variant-numeric: tabular-nums lining-nums; color: var(--color-on-surface); }
   .set-reps-done { color: #8291A5; text-decoration: line-through; text-decoration-color: rgba(130,145,165,0.55); }
 
+  .today-exit { @apply inline-flex min-h-[44px] flex-none items-center gap-1 rounded-[12px] px-2 text-[12px] font-semibold uppercase tracking-[0.7px] text-on-surface-variant; }
+  .today-exit:hover { color: var(--color-on-surface); }
+  .today-exit:focus-visible, .today-skip:focus-visible, .today-amrap-button:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
+  .today-sound { @apply flex-none text-on-surface-variant; }
+  .today-timer { @apply flex flex-col gap-3 p-4; }
+  .today-skip { @apply min-h-[44px] flex-none rounded-[12px] border border-outline-variant bg-surface-container-high px-3 text-[12px] font-semibold uppercase tracking-[0.5px] text-on-surface-variant; }
+  .today-skip:hover { color: var(--color-on-surface); }
+  .today-sets { @apply flex flex-col gap-2; }
+  .today-set-row { @apply min-h-[56px] rounded-[12px] px-4 py-3; }
+  .today-set-current { @apply min-h-[96px] px-6; }
+  .today-set-label { @apply flex min-w-0 items-center gap-3; }
+  .today-current-label { @apply flex min-w-0 flex-col gap-1; }
+  .today-amrap { @apply flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-[12px] border border-dashed border-primary/55 bg-surface-container-low px-4 py-3; }
+  .today-amrap-info { @apply flex min-w-0 flex-col gap-1; }
+  .today-amrap-controls { @apply ml-auto flex flex-none items-center gap-2; }
+  .today-amrap-button { @apply inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-outline-variant bg-surface-container-high text-[24px] font-semibold text-on-surface; }
+  .today-amrap-warning { @apply w-full text-warning-text; }
+  .today-dock { z-index: 20; }
+  .today-dock .btn-primary { @apply gap-2; }
+
   .input {
     @apply min-h-[56px] w-full rounded-[12px] border border-outline-variant bg-surface-container-low px-4 text-[20px] font-semibold text-on-surface placeholder:text-[#64748B];
     font-variant-numeric: tabular-nums lining-nums;

@@ -26,7 +26,7 @@ export function TodayPage() {
   const workoutIndex = levelData.workouts.findIndex((item) => item.id === workout.id)
   const total = levelData.workouts.length
   const position = workoutIndex >= 0 ? workoutIndex + 1 : 1
-  return <TodayWorkout key={workout.id} workout={workout} levelId={state.levelId} levelLabel={level?.label ?? state.levelId} today={today} sessionPosition={position} sessionTotal={total} />
+  return <TodayWorkout key={workout.id} workout={workout} levelId={state.levelId} levelLabel={level ? `Nivel ${level.order}` : state.levelId} today={today} sessionPosition={position} sessionTotal={total} />
 }
 
 function TodayWorkout(props: {
@@ -189,11 +189,16 @@ function TodayWorkout(props: {
     <div className="flex min-h-[calc(100vh-40px)] flex-col">
       <header className="sticky top-0 z-10 -mx-4 mb-4 border-b border-outline-variant bg-surface/95 px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <button type="button" className="btn-ghost min-h-[44px] px-0" onClick={() => navigate('/')}>Salir</button>
-          <p className="label-sm num text-on-surface-variant text-center">{levelLabel} · Sesión {sessionPosition}/{sessionTotal}</p>
+          <button type="button" className="today-exit" onClick={() => navigate('/')}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <span>Salir</span>
+          </button>
+          <p className="label-sm num text-on-surface text-center">{levelLabel} · Sesión {sessionPosition}/{sessionTotal}</p>
           <button
             type="button"
-            className="btn-icon"
+            className="btn-icon today-sound"
             aria-label={soundEnabled ? 'Silenciar aviso' : 'Activar aviso'}
             aria-pressed={!soundEnabled}
             onClick={() => setSoundEnabled((v) => !v)}
@@ -208,31 +213,24 @@ function TodayWorkout(props: {
       </header>
 
       <main className="stack flex-1 pb-28">
-        <section className="card elev-2">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="label-sm text-accent">Descanso</p>
-              <p className={restWarning ? 'mono-timer num mt-2 text-warning-text' : restFinished ? 'mono-timer num mt-2 text-success-text' : 'mono-timer num mt-2 text-on-surface'}>
-                {formatClock(restRemaining)}
-              </p>
-            </div>
-            <button type="button" className="btn-ghost min-h-[44px]" onClick={skipRest}>Saltar</button>
+        <section className="today-timer card elev-2" aria-label="Temporizador de descanso">
+          <div className="flex items-center justify-between gap-2">
+            <p className="label-sm text-accent">Descanso entre series</p>
+            <p className="label-sm num muted">Objetivo: {formatClock(restTotal)}</p>
           </div>
-          <div className="timer-track" aria-hidden="true">
+          <div className="flex items-center justify-between gap-4">
+            <p className={restWarning ? 'mono-timer num text-warning-text' : restFinished ? 'mono-timer num text-success-text' : 'mono-timer num text-on-surface'}>
+                {formatClock(restRemaining)}
+            </p>
+            <button type="button" className="today-skip" onClick={skipRest}>Saltar</button>
+          </div>
+          <div className="timer-track mt-0" aria-hidden="true">
             <div className="timer-fill" style={{ width: `${restProgress}%`, background: restWarning ? '#F59E0B' : restFinished ? '#22C55E' : '#FF5A1F' }} />
           </div>
-          <p className="body-md mt-3" style={{ color: restWarning ? '#FBBF24' : restFinished ? '#4ADE80' : '#94A3B8' }}>{timerLabel}</p>
+          <p className="label-sm muted" aria-live="polite" style={{ color: restWarning ? '#FBBF24' : restFinished ? '#4ADE80' : undefined }}>{timerLabel}</p>
         </section>
 
-        <section className="stack">
-          <div className="flex items-end justify-between gap-4 px-1">
-            <div>
-              <p className="label-sm text-on-surface-variant">Sesión en curso</p>
-              <h2 className="headline-md text-on-surface mt-1">Series</h2>
-            </div>
-            <p className="body-md muted"><span className="num text-on-surface">{completed.length}</span>/<span className="num">{fixedSets.length}</span></p>
-          </div>
-
+        <section className="today-sets" aria-label="Series de la sesión">
           {fixedSets.map((setDef) => {
             const done = completed.includes(setDef.n)
             const current = !done && nextFixed?.n === setDef.n
@@ -240,55 +238,87 @@ function TodayWorkout(props: {
               <button
                 key={setDef.n}
                 type="button"
-                className={['set-row focus-ring', done ? 'set-row-done' : current ? 'elev-2' : 'elev-1 set-row-pending'].join(' ')}
+                className={['set-row focus-ring today-set-row', done ? 'set-row-done' : current ? 'elev-2 today-set-current' : 'elev-1 set-row-pending'].join(' ')}
                 onClick={() => toggleSet(setDef.n)}
                 aria-pressed={done}
                 aria-label={`Serie ${setDef.n}, ${setDef.reps} repeticiones${done ? ', completada' : current ? ', actual' : ', pendiente'}`}
               >
-                <span className={['set-check', done ? 'set-check-done' : current ? 'set-check-current' : ''].join(' ').trim()}>
-                  {done ? '✓' : setDef.n}
-                </span>
-                <div className="min-w-0 flex-1">
-                  {current && <p className="label-sm text-accent mb-1">Siguiente serie · {setDef.n} de {fixedSets.length}</p>}
-                  <p className={done ? 'body-md text-outline' : 'body-md text-on-surface'}>{done ? `Serie ${setDef.n} hecha` : `Serie ${setDef.n}`}</p>
-                </div>
-                <span className={done ? 'set-reps-lg num set-reps-done' : current ? 'set-reps-hero num' : 'set-reps-lg num'}>
-                  {setDef.reps}
-                </span>
+                {current ? (
+                <>
+                  <span className="today-current-label">
+                    <span className="label-sm text-accent">Siguiente serie · {setDef.n} de {fixedSets.length}</span>
+                    <span className="headline-md text-on-surface">Serie fija</span>
+                  </span>
+                  <span className="set-reps-hero num">{setDef.reps}</span>
+                </>
+                ) : (
+                <>
+                  <span className="today-set-label">
+                    {done ? (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    ) : null}
+                    <span className={done ? 'body-md text-outline' : 'body-md text-on-surface-variant'}>
+                      {done ? `Serie ${setDef.n} · Hecha` : `Serie ${setDef.n}`}
+                    </span>
+                  </span>
+                  <span className={done ? 'set-reps-lg num set-reps-done' : 'set-reps-lg num text-on-surface'}>
+                    {setDef.reps}
+                  </span>
+                </>
+                )}
               </button>
             )
           })}
 
           {amrapSet && (
-            <div className={['rounded-[16px] p-4 border border-dashed', allFixedDone ? 'elev-2' : 'elev-1'].join(' ')} style={{ borderColor: allFixedDone ? 'rgba(255,90,31,0.55)' : 'rgba(255,90,31,0.55)' }}>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="label-sm text-accent">Serie final al máximo</p>
-                  <p className="headline-md text-on-surface mt-1">Mínimo objetivo <span className="num">{amrapSet.min_reps}</span></p>
-                </div>
-                <span className="stat-lg num text-on-surface">{amrapSet.min_reps}+</span>
+            <div className="today-amrap">
+              <div className="today-amrap-info">
+                <span className="label-sm text-accent">Serie final · Al máximo</span>
+                <span className="body-md text-on-surface-variant">Mínimo objetivo: <span className="num">{amrapSet.min_reps}</span></span>
               </div>
-              <div className="mt-4 flex items-center justify-between gap-4">
-                <button type="button" className="stepper-btn focus-ring" style={{ width: 52, height: 52 }} aria-label="Restar repetición" onClick={() => setAmrap(String(Math.max(0, (amrapValue ?? 0) - 1)))}>−</button>
-                <div className="text-center">
-                  <div className="stat-lg num text-on-surface">{amrapValue ?? 0}</div>
-                  <p className="label-sm text-on-surface-variant mt-1">repeticiones</p>
-                </div>
-                <button type="button" className="stepper-btn focus-ring" style={{ width: 52, height: 52 }} aria-label="Sumar repetición" onClick={() => setAmrap(String((amrapValue ?? 0) + 1))}>+</button>
+              <div className="today-amrap-controls">
+                <button
+                type="button"
+                className="today-amrap-button focus-ring"
+                aria-label="Restar repetición"
+                onClick={() => setAmrap(String(Math.max(0, (amrapValue ?? 0) - 1)))}
+                >
+                −
+                </button>
+                <span className="stat-lg num text-accent" aria-live="polite">{amrapValue ?? 0}</span>
+                <button
+                type="button"
+                className="today-amrap-button focus-ring"
+                aria-label="Sumar repetición"
+                onClick={() => setAmrap(String((amrapValue ?? 0) + 1))}
+                >
+                +
+                </button>
               </div>
               {amrapValid && amrapValue !== null && amrapValue < (amrapSet.min_reps ?? 0) && (
-                <p className="body-md mt-4 text-warning-text">Por debajo del mínimo. Si guardas, la sesión contará como no superada.</p>
+                <p className="body-md today-amrap-warning">Por debajo del mínimo. Si guardas, la sesión contará como no superada.</p>
               )}
             </div>
           )}
         </section>
       </main>
 
-      <div className="sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface/95 px-4 pt-3 pb-4">
+      <footer className="today-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface/95 px-4 pt-3 pb-4">
         <button type="button" className="btn-primary elev-3 label-lg min-h-[60px]" disabled={saveSession.isPending} onClick={handlePrimaryAction}>
-          {saveSession.isPending ? 'Guardando...' : primaryActionLabel}
+          {saveSession.isPending ? 'Guardando...' : (
+            <>
+              {canSaveComplete ? (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : null}
+              {primaryActionLabel}
+            </>
+          )}
         </button>
-      </div>
+      </footer>
     </div>
   )
 }
