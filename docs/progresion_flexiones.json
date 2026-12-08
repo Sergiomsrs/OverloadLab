@@ -1,0 +1,2200 @@
+{
+  "meta": {
+    "name": "Progresión de flexiones",
+    "source": "Progresion_flexiones.pdf",
+    "schema_version": 1,
+    "notes": [
+      "Valores transcritos tal cual del PDF, sin corregir. Las dudas están en review_flags.",
+      "type=fixed: hacer exactamente 'reps'. type=amrap: máximo posible, con 'min_reps' como objetivo mínimo.",
+      "rest_seconds es el descanso mínimo entre series ('o más'). rest_after_days es el descanso mínimo tras la sesión.",
+      "En el PDF 'ciclo' = cada tabla de nivel (ej. 'el ciclo de más de 60'). Reglas de progresión en 'progression'."
+    ],
+    "review_flags": [
+      {
+        "where": "test",
+        "severity": "alta",
+        "issue": "El 5 exacto no cae en ningún nivel (<5 y 6-10). Decisión provisional: 5 → nivel 6-10."
+      },
+      {
+        "where": "26-30 D2",
+        "severity": "media",
+        "issue": "20,25,15,15: rompe el patrón (D1 14,18,14,14 y D3 20,27,18,18). S1 igual que D3."
+      },
+      {
+        "where": "41-45 D2/D3 serie 7",
+        "severity": "media",
+        "issue": "22 y 22: en el resto del programa la serie 7 es igual o menor que la 6 (aquí 18 y 20)."
+      },
+      {
+        "where": "46-50 D2 serie 7",
+        "severity": "baja",
+        "issue": "22 frente a 19 en las series 5-6; mismo patrón raro que en 41-45."
+      },
+      {
+        "where": "56-60 D2 series 5-6",
+        "severity": "media",
+        "issue": "24 y 23: en todo el PDF las series van en parejas iguales; probable errata."
+      },
+      {
+        "where": "51-55 D1 serie 1",
+        "severity": "baja",
+        "issue": "30 igual que en 46-50 y 56-60 (S1 estancada); en otros niveles S1 sube."
+      },
+      {
+        "where": "60+ vs 56-60",
+        "severity": "baja",
+        "issue": "Mínimos de la serie máx casi iguales (55/59/60 vs 55/58/60): casi no hay progresión de objetivo."
+      },
+      {
+        "where": "21-25",
+        "severity": "baja",
+        "issue": "Serie 2 sale muy por encima del patrón (S1+5, en otros niveles S1+1..2); es consistente en los 6 días, probablemente intencionado. D4 min 21 = D3 min 21."
+      }
+    ]
+  },
+  "levels": [
+    {
+      "id": "lt5",
+      "order": 1,
+      "label": "Menos de 5",
+      "test_min": 0,
+      "test_max": 4,
+      "sessions_per_cycle": 6,
+      "workouts": [
+        {
+          "id": "lt5-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 2
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 3
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 2
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 2
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 3
+            }
+          ],
+          "planned_reps_min": 12
+        },
+        {
+          "id": "lt5-D2",
+          "day": 2,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 3
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 2
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 3
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 4
+            }
+          ],
+          "planned_reps_min": 16
+        },
+        {
+          "id": "lt5-D3",
+          "day": 3,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 5
+            }
+          ],
+          "planned_reps_min": 22
+        },
+        {
+          "id": "lt5-D4",
+          "day": 4,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 6
+            }
+          ],
+          "planned_reps_min": 25
+        },
+        {
+          "id": "lt5-D5",
+          "day": 5,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 7
+            }
+          ],
+          "planned_reps_min": 26
+        },
+        {
+          "id": "lt5-D6",
+          "day": 6,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 7
+            }
+          ],
+          "planned_reps_min": 29
+        }
+      ]
+    },
+    {
+      "id": "6-10",
+      "order": 2,
+      "label": "6-10",
+      "test_min": 5,
+      "test_max": 10,
+      "sessions_per_cycle": 6,
+      "workouts": [
+        {
+          "id": "6-10-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 5
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 4
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 5
+            }
+          ],
+          "planned_reps_min": 24
+        },
+        {
+          "id": "6-10-D2",
+          "day": 2,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 6
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 7
+            }
+          ],
+          "planned_reps_min": 32
+        },
+        {
+          "id": "6-10-D3",
+          "day": 3,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 10
+            }
+          ],
+          "planned_reps_min": 42
+        },
+        {
+          "id": "6-10-D4",
+          "day": 4,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 11
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 11
+            }
+          ],
+          "planned_reps_min": 47
+        },
+        {
+          "id": "6-10-D5",
+          "day": 5,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 13
+            }
+          ],
+          "planned_reps_min": 53
+        },
+        {
+          "id": "6-10-D6",
+          "day": 6,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 15
+            }
+          ],
+          "planned_reps_min": 60
+        }
+      ]
+    },
+    {
+      "id": "11-20",
+      "order": 3,
+      "label": "11-20",
+      "test_min": 11,
+      "test_max": 20,
+      "sessions_per_cycle": 6,
+      "workouts": [
+        {
+          "id": "11-20-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 7
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 8
+            }
+          ],
+          "planned_reps_min": 39
+        },
+        {
+          "id": "11-20-D2",
+          "day": 2,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 8
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 10
+            }
+          ],
+          "planned_reps_min": 45
+        },
+        {
+          "id": "11-20-D3",
+          "day": 3,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 11
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 13
+            }
+          ],
+          "planned_reps_min": 55
+        },
+        {
+          "id": "11-20-D4",
+          "day": 4,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 15
+            }
+          ],
+          "planned_reps_min": 61
+        },
+        {
+          "id": "11-20-D5",
+          "day": 5,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 11
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 11
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 17
+            }
+          ],
+          "planned_reps_min": 67
+        },
+        {
+          "id": "11-20-D6",
+          "day": 6,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 16
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 19
+            }
+          ],
+          "planned_reps_min": 75
+        }
+      ]
+    },
+    {
+      "id": "21-25",
+      "order": 4,
+      "label": "21-25",
+      "test_min": 21,
+      "test_max": 25,
+      "sessions_per_cycle": 6,
+      "workouts": [
+        {
+          "id": "21-25-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 17
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 17
+            }
+          ],
+          "planned_reps_min": 72
+        },
+        {
+          "id": "21-25-D2",
+          "day": 2,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 19
+            }
+          ],
+          "planned_reps_min": 80
+        },
+        {
+          "id": "21-25-D3",
+          "day": 3,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 16
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 21
+            }
+          ],
+          "planned_reps_min": 88
+        },
+        {
+          "id": "21-25-D4",
+          "day": 4,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 16
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 16
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 21
+            }
+          ],
+          "planned_reps_min": 93
+        },
+        {
+          "id": "21-25-D5",
+          "day": 5,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 23
+            }
+          ],
+          "planned_reps_min": 108
+        },
+        {
+          "id": "21-25-D6",
+          "day": 6,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 28
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 25
+            }
+          ],
+          "planned_reps_min": 120
+        }
+      ]
+    },
+    {
+      "id": "26-30",
+      "order": 5,
+      "label": "26-30",
+      "test_min": 26,
+      "test_max": 30,
+      "sessions_per_cycle": 6,
+      "workouts": [
+        {
+          "id": "26-30-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 20
+            }
+          ],
+          "planned_reps_min": 80
+        },
+        {
+          "id": "26-30-D2",
+          "day": 2,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 23
+            }
+          ],
+          "planned_reps_min": 98
+        },
+        {
+          "id": "26-30-D3",
+          "day": 3,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 25
+            }
+          ],
+          "planned_reps_min": 108
+        },
+        {
+          "id": "26-30-D4",
+          "day": 4,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 27
+            }
+          ],
+          "planned_reps_min": 115
+        },
+        {
+          "id": "26-30-D5",
+          "day": 5,
+          "rest_seconds": 90,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 29
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 30
+            }
+          ],
+          "planned_reps_min": 134
+        },
+        {
+          "id": "26-30-D6",
+          "day": 6,
+          "rest_seconds": 120,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 29
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 33
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 29
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 29
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 33
+            }
+          ],
+          "planned_reps_min": 153
+        }
+      ]
+    },
+    {
+      "id": "31-35",
+      "order": 6,
+      "label": "31-35",
+      "test_min": 31,
+      "test_max": 35,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "31-35-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 17
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 20
+            }
+          ],
+          "planned_reps_min": 86
+        },
+        {
+          "id": "31-35-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 9
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 25
+            }
+          ],
+          "planned_reps_min": 100
+        },
+        {
+          "id": "31-35-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 13
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 12
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 10
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 30
+            }
+          ],
+          "planned_reps_min": 120
+        }
+      ]
+    },
+    {
+      "id": "36-40",
+      "order": 7,
+      "label": "36-40",
+      "test_min": 36,
+      "test_max": 40,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "36-40-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 25
+            }
+          ],
+          "planned_reps_min": 111
+        },
+        {
+          "id": "36-40-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 14
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 30
+            }
+          ],
+          "planned_reps_min": 140
+        },
+        {
+          "id": "36-40-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 17
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 17
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 15
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 35
+            }
+          ],
+          "planned_reps_min": 160
+        }
+      ]
+    },
+    {
+      "id": "41-45",
+      "order": 8,
+      "label": "41-45",
+      "test_min": 41,
+      "test_max": 45,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "41-45-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 29
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 35
+            }
+          ],
+          "planned_reps_min": 141
+        },
+        {
+          "id": "41-45-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 35
+            }
+          ],
+          "planned_reps_min": 175
+        },
+        {
+          "id": "41-45-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 40
+            }
+          ],
+          "planned_reps_min": 190
+        }
+      ]
+    },
+    {
+      "id": "46-50",
+      "order": 9,
+      "label": "46-50",
+      "test_min": 46,
+      "test_max": 50,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "46-50-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 34
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 40
+            }
+          ],
+          "planned_reps_min": 164
+        },
+        {
+          "id": "46-50-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 19
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 37
+            }
+          ],
+          "planned_reps_min": 181
+        },
+        {
+          "id": "46-50-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 21
+            },
+            {
+              "n": 8,
+              "type": "amrap",
+              "min_reps": 44
+            }
+          ],
+          "planned_reps_min": 201
+        }
+      ]
+    },
+    {
+      "id": "51-55",
+      "order": 10,
+      "label": "51-55",
+      "test_min": 51,
+      "test_max": 55,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "51-55-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 39
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 35
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 35
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 42
+            }
+          ],
+          "planned_reps_min": 181
+        },
+        {
+          "id": "51-55-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 20
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 53
+            }
+          ],
+          "planned_reps_min": 215
+        },
+        {
+          "id": "51-55-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 25
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 55
+            }
+          ],
+          "planned_reps_min": 245
+        }
+      ]
+    },
+    {
+      "id": "56-60",
+      "order": 11,
+      "label": "56-60",
+      "test_min": 56,
+      "test_max": 60,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "56-60-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 44
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 40
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 40
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 55
+            }
+          ],
+          "planned_reps_min": 209
+        },
+        {
+          "id": "56-60-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 58
+            }
+          ],
+          "planned_reps_min": 239
+        },
+        {
+          "id": "56-60-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 26
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 26
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 33
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 33
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 26
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 26
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 60
+            }
+          ],
+          "planned_reps_min": 274
+        }
+      ]
+    },
+    {
+      "id": "60+",
+      "order": 12,
+      "label": "Más de 60",
+      "test_min": 61,
+      "test_max": null,
+      "sessions_per_cycle": 3,
+      "workouts": [
+        {
+          "id": "60+-D1",
+          "day": 1,
+          "rest_seconds": 60,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 35
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 49
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 45
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 45
+            },
+            {
+              "n": 5,
+              "type": "amrap",
+              "min_reps": 55
+            }
+          ],
+          "planned_reps_min": 229
+        },
+        {
+          "id": "60+-D2",
+          "day": 2,
+          "rest_seconds": 45,
+          "rest_after_days": 1,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 22
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 30
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 24
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 18
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 59
+            }
+          ],
+          "planned_reps_min": 247
+        },
+        {
+          "id": "60+-D3",
+          "day": 3,
+          "rest_seconds": 45,
+          "rest_after_days": 2,
+          "sets": [
+            {
+              "n": 1,
+              "type": "fixed",
+              "reps": 28
+            },
+            {
+              "n": 2,
+              "type": "fixed",
+              "reps": 28
+            },
+            {
+              "n": 3,
+              "type": "fixed",
+              "reps": 35
+            },
+            {
+              "n": 4,
+              "type": "fixed",
+              "reps": 35
+            },
+            {
+              "n": 5,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 6,
+              "type": "fixed",
+              "reps": 27
+            },
+            {
+              "n": 7,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 8,
+              "type": "fixed",
+              "reps": 23
+            },
+            {
+              "n": 9,
+              "type": "amrap",
+              "min_reps": 60
+            }
+          ],
+          "planned_reps_min": 286
+        }
+      ]
+    }
+  ],
+  "maintenance": {
+    "label": "Mantener las 100 flexiones",
+    "target_reps": 100,
+    "schedule": [
+      {
+        "weekday": "monday",
+        "type": "fixed_total",
+        "total_reps": 100,
+        "note": "Hacer 100 flexiones (en las series que necesites)"
+      },
+      {
+        "weekday": "wednesday",
+        "type": "workout_ref",
+        "ref": "60+-D1",
+        "note": "El PDF dice 'la serie citada en el ciclo de más de 60'; no concreta qué día. Se asume D1."
+      },
+      {
+        "weekday": "friday",
+        "type": "max_test",
+        "min_reps": 100,
+        "note": "Máximo de flexiones para ver en qué nivel estás"
+      },
+      {
+        "weekday": "saturday",
+        "type": "rest"
+      },
+      {
+        "weekday": "sunday",
+        "type": "rest"
+      }
+    ],
+    "alternative": "Hacer flexiones cada 2 días, las que puedas o 100 fijas. Lo importante es acabar cansado."
+  },
+  "progression": {
+    "unit": "session",
+    "session_passed_when": "todas las series fijas completadas con las reps indicadas y la serie amrap >= min_reps",
+    "on_session_passed": "next_session",
+    "on_session_failed": "repeat_session",
+    "rest_after_failed_session": "se aplica el rest_after_days de esa sesión antes de repetirla",
+    "on_cycle_completed": "next_level",
+    "on_last_level_completed": "maintenance",
+    "repeat_cycle_after_consecutive_fails": null,
+    "start_level": "según test: nivel con test_min <= reps <= test_max",
+    "notes": [
+      "Con puerta por sesión, completar la última sesión del ciclo implica haber superado todas las anteriores: 'todas' y 'la última' son equivalentes.",
+      "repeat_cycle_after_consecutive_fails: null = desactivado. Si se pone un número N, al fallar N veces seguidas la misma sesión se reinicia el ciclo del nivel desde la sesión 1.",
+      "Regla reconstruida de memoria del usuario; el PDF no la especifica. Ajustar con la experiencia."
+    ]
+  }
+}
