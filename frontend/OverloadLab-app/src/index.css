@@ -96,7 +96,34 @@
   .app-shell { @apply mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-between px-4 pt-4 pb-6 sm:border-x sm:border-outline-variant; }
   .app-shell-flow { @apply mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-4 pt-4 pb-6 sm:border-x sm:border-outline-variant; }
   .home-shell { @apply max-w-[920px] px-0; }
+  .history-shell { @apply max-w-[920px] px-0; }
   .app-content { @apply flex-1; }
+
+  .history-page { @apply flex min-h-full flex-col; }
+  .history-header { @apply flex items-center justify-between gap-2 px-4 pb-3; }
+  .history-brand { @apply flex min-w-0 items-center gap-2 text-accent; }
+  .history-level-pill { @apply shrink-0 rounded-full border border-outline-variant bg-surface-container-high px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.3px] text-on-surface; }
+  .history-main { @apply grid flex-1 grid-cols-1 content-start gap-6 px-4 py-4; }
+  .history-progress-card { @apply flex flex-col gap-5; }
+  .history-level-progress { @apply flex gap-1; }
+  .history-level-segment { @apply h-2 min-w-0 flex-1 rounded-full bg-surface-container-high; }
+  .history-level-segment.is-done { background: var(--color-primary); }
+  .history-level-segment.is-current { background: var(--color-primary); box-shadow: 0 0 0 2px rgba(255, 120, 71, 0.4); }
+  .history-progress-footer { @apply flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant pt-3; }
+  .history-records { @apply flex flex-col gap-3; }
+  .history-records-heading { @apply flex flex-wrap items-center justify-between gap-3; }
+  .history-toggle { @apply min-h-[44px] shrink-0 rounded px-1; }
+  .history-toggle:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
+  .history-event-list { @apply flex flex-col gap-2; }
+  .history-event { @apply flex items-center justify-between gap-3 rounded-[12px]; }
+  .history-event-main { @apply flex min-w-0 items-center gap-3; }
+  .history-event-dot { @apply h-2 w-2 flex-none rounded-full; }
+  .history-event-dot.is-test { background: var(--color-primary); }
+  .history-event-dot.is-success { background: var(--color-success); }
+  .history-event-dot.is-error { background: var(--color-error); }
+  .history-event-copy { @apply flex min-w-0 flex-col gap-1; }
+  .history-event-copy > span { @apply truncate; }
+  .history-event-total { @apply flex flex-none flex-col items-end gap-1; }
 
   .home-page { @apply flex min-h-full flex-col; }
   .home-header { @apply flex items-center justify-between gap-2 px-4 pb-2; }
@@ -124,6 +151,8 @@
   .home-loading { @apply flex flex-col gap-3; }
 
   @media (min-width: 720px) {
+    .history-main { grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr); gap: 24px; padding: 24px; }
+    .history-progress-card { align-self: start; }
     .home-main { grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); gap: 24px; padding: 24px; }
     .home-intro, .home-footer { grid-column: 1 / -1; }
     .home-side { align-self: stretch; }
