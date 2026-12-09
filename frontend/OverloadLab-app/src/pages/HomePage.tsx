@@ -5,12 +5,9 @@ import { getLevel, getLevels, getProgram } from '../domain/program/program'
 import { formatLocalDate } from '../lib/date'
 
 function formatShortDate(date: string): string {
-  const [year, month, day] = date.split('-').map(Number)
-  return new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'UTC',
-    day: 'numeric',
-    month: 'short',
-  }).format(new Date(Date.UTC(year, month - 1, day)))
+  const [, month, day] = date.split('-').map(Number)
+  const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+  return `${day} ${months[month - 1]}`
 }
 
 function relativeDate(date: string, today: string): string {
@@ -76,6 +73,19 @@ export function HomePage() {
 
   return (
     <div className="home-page">
+      <img
+        className="home-background-image"
+        src="/images/fondo_suelo_gimnasio.webp"
+        alt=""
+        aria-hidden="true"
+      />
+      <div
+        className="home-background-scrim"
+        aria-hidden="true"
+        style={{
+          background: 'linear-gradient(180deg, rgba(9, 11, 14, 0.42) 0%, rgba(9, 11, 14, 0.84) 45%, #090B0E 90%)',
+        }}
+      />
       <AppHeader>
         <Link className="app-header-action" to="/test">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -85,7 +95,7 @@ export function HomePage() {
         </Link>
       </AppHeader>
 
-      <main className="home-main">
+      <main className="home-main relative z-10">
         {error ? (
           <div className="banner-error flex items-center justify-between gap-4" role="alert">
             <p className="body-md">No se pudo cargar el entrenamiento.</p>
@@ -112,7 +122,7 @@ export function HomePage() {
               <h1 id="home-title" className="headline-lg text-on-surface">
                 {isMaintenance
                   ? 'Plan completado · Flexiones'
-                  : `Plan ${levels.length} niveles · Flexiones`}
+                  : `Plan ${levels.length} Niveles · Flexiones`}
               </h1>
               <p className="body-md muted">
                 {firstTest
@@ -155,29 +165,32 @@ export function HomePage() {
                   </div>
                 </div>
 
-                {levelData && (
-                  <div
-                    className="home-cycle"
-                    role="img"
-                    aria-label={isMaintenance ? 'Programa completado' : `Ciclo actual: sesión ${position} de ${totalWorkouts}`}
-                  >
-                    {levelData.workouts.map((item, index) => {
-                      const done = isMaintenance || index + 1 < position
-                      const current = !isMaintenance && index + 1 === position
-                      return (
-                        <span
-                          key={item.id}
-                          className={`home-cycle-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`}
-                        />
-                      )
-                    })}
+                {(levelData || (isInProgress && workout)) && (
+                  <div className="home-cycle-group">
+                    {levelData && (
+                      <div
+                        className="home-cycle"
+                        role="img"
+                        aria-label={isMaintenance ? 'Programa completado' : `Ciclo actual: sesión ${position} de ${totalWorkouts}`}
+                      >
+                        {levelData.workouts.map((item, index) => {
+                          const done = isMaintenance || index + 1 < position
+                          const current = !isMaintenance && index + 1 === position
+                          return (
+                            <span
+                              key={item.id}
+                              className={`home-cycle-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`}
+                            />
+                          )
+                        })}
+                      </div>
+                    )}
+                    {isInProgress && workout && (
+                      <p className="body-md muted">
+                        {blocked ? 'Próxima sesión' : 'Toca hoy'}: <span className="num text-on-surface">{seriesPreview}</span>
+                      </p>
+                    )}
                   </div>
-                )}
-
-                {isInProgress && workout && (
-                  <p className="body-md muted">
-                    {blocked ? 'Próxima sesión' : 'Toca hoy'}: <span className="num text-on-surface">{seriesPreview}</span>
-                  </p>
                 )}
 
                 <footer>
@@ -228,8 +241,7 @@ export function HomePage() {
                 </Link>
               </section>
             </div>
-
-            <footer className="home-footer">
+            <footer className="home-footer relative z-10">
               <span className="label-sm text-outline">
                 {restDays !== undefined
                   ? `Descanso entre sesiones: ${restDays} ${restDays === 1 ? 'día' : 'días'}`
