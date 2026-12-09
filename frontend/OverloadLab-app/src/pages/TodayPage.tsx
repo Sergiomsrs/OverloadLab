@@ -15,12 +15,12 @@ function formatClock(total: number): string {
 
 export function TodayPage() {
   const { state, workout, level, today, isLoading } = useTrainingData()
-  if (isLoading) return <p className="body-md muted">Cargando...</p>
+  if (isLoading) return <p className="today-state body-md muted">Cargando...</p>
   if (state.status === 'NO_TEST') {
-    return <section className="card elev-1"><p className="body-md muted">Primero haz el test inicial.</p></section>
+    return <section className="today-state card elev-1"><p className="body-md muted">Primero haz el test inicial.</p></section>
   }
   if (state.status === 'MAINTENANCE' || !workout || !state.levelId || !state.workoutId) {
-    return <section className="card elev-success"><p className="label-sm text-success-text">Mantenimiento</p><h2 className="headline-lg mt-2">Programa completado</h2></section>
+    return <section className="today-state card elev-success"><p className="label-sm text-success-text">Mantenimiento</p><h2 className="headline-lg mt-2">Programa completado</h2></section>
   }
   const levelData = getLevel(state.levelId)
   const workoutIndex = levelData.workouts.findIndex((item) => item.id === workout.id)
@@ -187,20 +187,22 @@ function TodayWorkout(props: {
 
   return (
     <div className="flex min-h-[calc(100vh-40px)] flex-col">
-      <header className="sticky top-0 z-10 -mx-4 mb-4 border-b border-outline-variant bg-surface/95 px-4 py-3">
-        <div className="flex items-center justify-between gap-3">
+      <header className="today-header">
+        <div className="today-header-content">
           <button type="button" className="today-exit" onClick={() => navigate('/inicio')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
             <span>Salir</span>
           </button>
-          <p className="label-sm num text-on-surface text-center">{levelLabel} · Sesión {sessionPosition}/{sessionTotal}</p>
+          <p className="today-session-label label-sm num text-on-surface">
+            {levelLabel} · Sesión {sessionPosition}/{sessionTotal}
+          </p>
           <button
             type="button"
             className="btn-icon today-sound"
             aria-label={soundEnabled ? 'Silenciar aviso' : 'Activar aviso'}
-            aria-pressed={!soundEnabled}
+            aria-pressed={soundEnabled}
             onClick={() => setSoundEnabled((v) => !v)}
           >
             {soundEnabled ? (
@@ -212,7 +214,7 @@ function TodayWorkout(props: {
         </div>
       </header>
 
-      <main className="stack flex-1 pb-28">
+      <main className="today-main">
         <section className="today-timer card elev-2" aria-label="Temporizador de descanso">
           <div className="flex items-center justify-between gap-2">
             <p className="label-sm text-accent">Descanso entre series</p>
@@ -305,7 +307,7 @@ function TodayWorkout(props: {
         </section>
       </main>
 
-      <footer className="today-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface/95 px-4 pt-3 pb-4">
+      <footer className="today-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
         <button type="button" className="btn-primary elev-3 label-lg min-h-[60px]" disabled={saveSession.isPending} onClick={handlePrimaryAction}>
           {saveSession.isPending ? 'Guardando...' : (
             <>
