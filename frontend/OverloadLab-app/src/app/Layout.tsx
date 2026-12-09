@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { AppBackground } from './AppBackground'
 import { useTrainingData } from './hooks'
 
 export function Layout() {
@@ -9,7 +10,7 @@ export function Layout() {
   const levelLabel = level?.label ?? (state.levelId ? `Nivel ${state.levelId}` : 'Sin nivel')
 
   return (
-    <div className="canvas-bg min-h-screen bg-surface">
+    <AppBackground>
       <div className={isHome ? 'app-shell home-shell' : isHistory ? 'app-shell history-shell' : 'app-shell'}>
         <div className="app-content">
           {!isHome && !isHistory && (
@@ -40,6 +41,6 @@ export function Layout() {
           </NavLink>
         </nav>
       </div>
-    </div>
+    </AppBackground>
   )
 }

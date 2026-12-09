@@ -73,19 +73,6 @@ export function HomePage() {
 
   return (
     <div className="home-page">
-      <img
-        className="home-background-image"
-        src="/images/fondo_suelo_gimnasio.webp"
-        alt=""
-        aria-hidden="true"
-      />
-      <div
-        className="home-background-scrim"
-        aria-hidden="true"
-        style={{
-          background: 'linear-gradient(180deg, rgba(9, 11, 14, 0.42) 0%, rgba(9, 11, 14, 0.84) 45%, #090B0E 90%)',
-        }}
-      />
       <AppHeader>
         <Link className="app-header-action" to="/test">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

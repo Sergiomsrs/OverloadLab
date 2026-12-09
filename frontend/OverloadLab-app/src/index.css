@@ -61,6 +61,10 @@
 
 @layer components {
   .canvas-bg { background: radial-gradient(120% 55% at 50% 0%, #161C26 0%, #090B0E 65%); }
+  .app-background { @apply relative isolate min-h-screen; background-color: var(--color-surface); }
+  .app-background-image { @apply pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover; opacity: 0.4; object-position: center top; }
+  .app-background-scrim { @apply pointer-events-none absolute inset-0 z-0; background: linear-gradient(180deg, rgba(9, 11, 14, 0.42) 0%, rgba(9, 11, 14, 0.84) 45%, #090B0E 90%); }
+  .app-background-content { @apply relative z-10 min-h-screen; }
 
   .elev-1 {
     background: linear-gradient(180deg, #141921 0%, #10141B 100%);
@@ -95,7 +99,7 @@
 
   .app-shell { @apply mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-between px-4 pt-4 pb-6 sm:border-x sm:border-outline-variant; }
   .app-shell-flow { @apply mx-auto flex min-h-screen w-full max-w-[920px] flex-col px-0 pt-4 pb-6 sm:border-x sm:border-outline-variant; }
-  .home-shell { @apply max-w-[920px] px-0; }
+  .home-shell { @apply max-w-[920px] px-0; padding-top: 0; }
   .history-shell { @apply max-w-[920px] px-0; }
   .app-content { @apply flex-1; }
 
@@ -123,8 +127,6 @@
   .history-event-total { @apply flex flex-none flex-col items-end gap-1; }
 
   .home-page { @apply relative flex min-h-full w-full flex-col overflow-hidden; }
-  .home-background-image { @apply pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover; opacity: 0.4; object-position: center top; }
-  .home-background-scrim { @apply pointer-events-none absolute inset-0 z-0; }
   .home-page > .app-header { @apply relative z-10; }
   .home-page > .app-header:has(.app-header-menu[open]) { z-index: 20; }
   .app-header { @apply flex min-h-[44px] items-center justify-between gap-2 px-4 pb-2; }
