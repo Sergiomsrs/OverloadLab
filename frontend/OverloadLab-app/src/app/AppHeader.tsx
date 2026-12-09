@@ -4,14 +4,13 @@ import { Link } from 'react-router'
 type AppHeaderProps = {
   children?: ReactNode
   contextActions?: ReactNode
-  bleed?: boolean
   subtitle?: string
   sticky?: boolean
 }
 
-export function AppHeader({ children, contextActions, bleed = false, subtitle, sticky = false }: AppHeaderProps) {
+export function AppHeader({ children, contextActions, subtitle, sticky = false }: AppHeaderProps) {
   return (
-    <header className={`app-header${sticky ? ' is-sticky' : ''}${bleed ? ' is-bleed' : ''}`}>
+    <header className={`app-header${sticky ? ' is-sticky' : ''}`}>
       <details className="app-header-menu">
         <summary className="app-header-brand" aria-label="Abrir menú contextual" title="Menú">
           <span className="app-header-avatar" aria-hidden="true">OL</span>

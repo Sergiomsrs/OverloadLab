@@ -43,7 +43,7 @@ export function LandingPage() {
             <BrandMark />
             <span className="headline-md">OverloadLab</span>
           </Link>
-          <Link className="landing-access-link" to="/inicio">
+          <Link className="app-header-action" to="/inicio">
             Acceder
             <ArrowRightIcon />
           </Link>

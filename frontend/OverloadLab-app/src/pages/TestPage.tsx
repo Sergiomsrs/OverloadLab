@@ -30,7 +30,7 @@ export function TestPage() {
 
   return (
     <div className="test-page">
-      <AppHeader bleed subtitle="Test inicial · Paso 1 de 1" />
+      <AppHeader subtitle="Test inicial · Paso 1 de 1" />
 
       <main className="test-main">
         <section className="test-intro">
@@ -68,7 +68,7 @@ export function TestPage() {
           <span className="body-md muted">flexiones seguidas</span>
         </section>
 
-        <section aria-label="Nivel asignado">
+        <section className="test-level-section" aria-label="Nivel asignado">
           <article className="test-level-card card elev-2">
             <header className="flex items-center justify-between gap-2">
               <span className="label-sm text-accent">Nivel asignado</span>
@@ -81,10 +81,10 @@ export function TestPage() {
           </article>
         </section>
 
-        {error && <p className="body-md text-error-text" role="alert">{error}</p>}
+        {error && <p className="test-error body-md text-error-text" role="alert">{error}</p>}
       </main>
 
-      <footer className="test-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
+      <footer className="test-dock sticky bottom-0 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
         <button
           type="button"
           className="btn-primary elev-3 label-lg"
