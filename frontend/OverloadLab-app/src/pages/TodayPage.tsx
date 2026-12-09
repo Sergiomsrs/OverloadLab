@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { AppHeader } from '../app/AppHeader'
 import { useSaveDraft, useSaveSession, useTrainingData } from '../app/hooks'
 import { trainingRepository } from '../data/local/localStorageRepository'
 import { getLevel } from '../domain/program/program'
@@ -187,32 +188,27 @@ function TodayWorkout(props: {
 
   return (
     <div className="flex min-h-[calc(100vh-40px)] flex-col">
-      <header className="today-header">
-        <div className="today-header-content">
-          <button type="button" className="today-exit" onClick={() => navigate('/inicio')}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-            <span>Salir</span>
-          </button>
-          <p className="today-session-label label-sm num text-on-surface">
-            {levelLabel} · Sesión {sessionPosition}/{sessionTotal}
-          </p>
-          <button
-            type="button"
-            className="btn-icon today-sound"
-            aria-label={soundEnabled ? 'Silenciar aviso' : 'Activar aviso'}
-            aria-pressed={soundEnabled}
-            onClick={() => setSoundEnabled((v) => !v)}
-          >
-            {soundEnabled ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4Z" stroke="currentColor" strokeWidth="1.8"/><path d="M16 9a3 3 0 010 6M19 6a7 7 0 010 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4Z" stroke="currentColor" strokeWidth="1.8"/><path d="M16 9l5 5M21 9l-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
-            )}
-          </button>
-        </div>
-      </header>
+      <AppHeader sticky subtitle={`${levelLabel} · Sesión ${sessionPosition}/${sessionTotal}`}>
+        <button type="button" className="app-header-action" onClick={() => navigate('/inicio')}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          <span>Salir</span>
+        </button>
+        <button
+          type="button"
+          className="app-header-icon-action"
+          aria-label={soundEnabled ? 'Silenciar aviso' : 'Activar aviso'}
+          aria-pressed={soundEnabled}
+          onClick={() => setSoundEnabled((v) => !v)}
+        >
+          {soundEnabled ? (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4Z" stroke="currentColor" strokeWidth="1.8"/><path d="M16 9a3 3 0 010 6M19 6a7 7 0 010 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4Z" stroke="currentColor" strokeWidth="1.8"/><path d="M16 9l5 5M21 9l-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+          )}
+        </button>
+      </AppHeader>
 
       <main className="today-main">
         <section className="today-timer card elev-2" aria-label="Temporizador de descanso">
@@ -307,7 +303,7 @@ function TodayWorkout(props: {
         </section>
       </main>
 
-      <footer className="today-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
+      <footer className="today-dock sticky bottom-0 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
         <button type="button" className="btn-primary elev-3 label-lg min-h-[60px]" disabled={saveSession.isPending} onClick={handlePrimaryAction}>
           {saveSession.isPending ? 'Guardando...' : (
             <>

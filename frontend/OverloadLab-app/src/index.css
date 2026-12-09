@@ -38,10 +38,6 @@
   --radius-full: 9999px;
 }
 
-@media (min-width: 860px) {
-  .today-main { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-content: center; gap: 24px; }
-}
-
 @layer base {
   * { box-sizing: border-box; }
   html { background: var(--color-surface); }
@@ -130,11 +126,18 @@
   .history-event-total { @apply flex flex-none flex-col items-end gap-1; }
 
   .home-page { @apply flex min-h-full flex-col; }
-  .home-header { @apply flex items-center justify-between gap-2 px-4 pb-2; }
-  .home-avatar { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-[12px] font-semibold tracking-[0.7px] text-accent; }
-  .home-test-link { @apply inline-flex min-h-[44px] items-center gap-2 rounded-[12px] px-3 text-[12px] font-semibold uppercase tracking-[0.7px] text-on-surface-variant transition-colors; }
-  .home-test-link:hover { color: var(--color-on-surface); }
-  .home-test-link:focus-visible, .home-history-link:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
+  .app-header { @apply flex min-h-[44px] items-center justify-between gap-2 px-4 pb-2; }
+  .app-header.is-sticky { @apply sticky top-0 z-10; background: var(--color-surface); }
+  .app-header-brand { @apply flex min-w-0 items-center gap-2; }
+  .app-header-avatar { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-[12px] font-semibold tracking-[0.7px] text-accent; }
+  .app-header-copy { @apply flex min-w-0 flex-col; }
+  .app-header-subtitle { @apply truncate text-[11px] font-semibold uppercase tracking-[0.4px] text-outline; }
+  .app-header-actions { @apply flex flex-none items-center gap-1; }
+  .app-header-action { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] px-3 text-[12px] font-semibold uppercase tracking-[0.7px] text-on-surface-variant transition-colors; }
+  .app-header-action:hover { color: var(--color-on-surface); background: var(--color-surface-container); }
+  .app-header-icon-action { @apply inline-flex h-[44px] w-[44px] flex-none items-center justify-center rounded-[12px] text-on-surface-variant transition-colors; }
+  .app-header-icon-action:hover { color: var(--color-on-surface); background: var(--color-surface-container); }
+  .app-header-action:focus-visible, .app-header-icon-action:focus-visible, .home-history-link:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
   .home-main { @apply grid flex-1 grid-cols-1 content-start gap-6 px-4 py-4; }
   .home-intro { @apply flex flex-col gap-1; }
   .home-status-card { @apply flex flex-col gap-5; }
@@ -196,7 +199,6 @@
     .home-side { align-self: stretch; }
     .home-metrics { grid-template-columns: 1fr; }
     .home-metric { min-height: 128px; }
-    .today-main { padding-right: 8px; padding-left: 8px; }
     .landing-shell { @apply px-10; }
     .landing-hero { grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 48px; padding-top: 72px; padding-bottom: 48px; }
     .landing-visual { min-height: 360px; }
@@ -266,13 +268,7 @@
   .set-reps-hero { font-family: var(--font-display); font-size: 64px; line-height: 64px; letter-spacing: -1.2px; font-weight: 800; font-variant-numeric: tabular-nums lining-nums; color: var(--color-on-surface); }
   .set-reps-done { color: #8291A5; text-decoration: line-through; text-decoration-color: rgba(130,145,165,0.55); }
 
-  .today-header { @apply sticky top-0 z-10 -mx-4 mb-4 border-b border-outline-variant bg-surface px-4 py-3; }
-  .today-header-content { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-  .today-session-label { @apply min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-center; }
-  .today-exit { @apply inline-flex min-h-[44px] flex-none items-center gap-2 rounded-[12px] border border-outline-variant bg-surface-container px-3 text-[12px] font-semibold uppercase tracking-[0.7px] text-on-surface-variant; }
-  .today-exit:hover { color: var(--color-on-surface); }
-  .today-exit:focus-visible, .today-skip:focus-visible, .today-amrap-button:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
-  .today-sound { @apply flex-none text-on-surface-variant; }
+  .today-skip:focus-visible, .today-amrap-button:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
   .today-timer { @apply flex flex-col gap-3 p-4; }
   .today-skip { @apply min-h-[44px] flex-none rounded-[12px] border border-outline-variant bg-surface-container-high px-3 text-[12px] font-semibold uppercase tracking-[0.5px] text-on-surface-variant; }
   .today-skip:hover { color: var(--color-on-surface); }
@@ -286,9 +282,15 @@
   .today-amrap-controls { @apply ml-auto flex flex-none items-center gap-2; }
   .today-amrap-button { @apply inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-outline-variant bg-surface-container-high text-[24px] font-semibold text-on-surface; }
   .today-amrap-warning { @apply w-full text-warning-text; }
-  .today-shell { @apply max-w-[920px]; }
-  .today-main { @apply grid flex-1 content-start gap-4 pb-28; }
+  .today-shell { @apply max-w-[920px] px-0; }
+  .today-main { @apply grid flex-1 content-start gap-4 px-4 pt-4 pb-28; }
   .today-main > * { min-width: 0; }
+  @media (min-width: 720px) {
+    .today-main { padding-right: 24px; padding-left: 24px; }
+  }
+  @media (min-width: 860px) {
+    .today-main { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-content: center; gap: 24px; }
+  }
   .today-state { @apply my-auto w-full max-w-[640px] self-center; }
   .today-dock { z-index: 20; }
   .today-dock .btn-primary { @apply gap-2; }

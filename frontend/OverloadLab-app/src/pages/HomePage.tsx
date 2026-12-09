@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { AppHeader } from '../app/AppHeader'
 import { useTrainingData } from '../app/hooks'
 import { getLevel, getLevels, getProgram } from '../domain/program/program'
 import { formatLocalDate } from '../lib/date'
@@ -75,18 +76,14 @@ export function HomePage() {
 
   return (
     <div className="home-page">
-      <header className="home-header">
-        <div className="flex min-w-0 items-center gap-2">
-          <div className="home-avatar" aria-hidden="true">OL</div>
-          <span className="headline-md truncate text-on-surface">OverloadLab</span>
-        </div>
-        <Link className="home-test-link" to="/test">
+      <AppHeader>
+        <Link className="app-header-action" to="/test">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7h16M7 4v6m10-6v6M5 12h14v8H5z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Test
         </Link>
-      </header>
+      </AppHeader>
 
       <main className="home-main">
         {error ? (
