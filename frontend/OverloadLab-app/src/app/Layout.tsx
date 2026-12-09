@@ -4,7 +4,7 @@ import { useTrainingData } from './hooks'
 export function Layout() {
   const { state, level } = useTrainingData()
   const pathname = useLocation().pathname
-  const isHome = pathname === '/'
+  const isHome = pathname === '/inicio'
   const isHistory = pathname === '/historial'
   const levelLabel = level?.label ?? (state.levelId ? `Nivel ${state.levelId}` : 'Sin nivel')
 
@@ -25,7 +25,7 @@ export function Layout() {
         </div>
 
         <nav className="bottom-nav" aria-label="Navegación principal">
-          <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <NavLink to="/inicio" end className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
             <svg className="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
               <path d="M9 20v-6h6v6" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />

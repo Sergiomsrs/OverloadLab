@@ -189,7 +189,7 @@ function TodayWorkout(props: {
     <div className="flex min-h-[calc(100vh-40px)] flex-col">
       <header className="sticky top-0 z-10 -mx-4 mb-4 border-b border-outline-variant bg-surface/95 px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <button type="button" className="today-exit" onClick={() => navigate('/')}>
+          <button type="button" className="today-exit" onClick={() => navigate('/inicio')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>

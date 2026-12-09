@@ -6,12 +6,14 @@ import { TestPage } from '../pages/TestPage'
 import { TodayPage } from '../pages/TodayPage'
 import { ResultPage } from '../pages/ResultPage'
 import { HistoryPage } from '../pages/HistoryPage'
+import { LandingPage } from '../pages/LandingPage'
 
 export const router = createBrowserRouter([
+  { path: '/', element: <LandingPage /> },
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <HomePage /> },
+      { path: '/inicio', element: <HomePage /> },
       { path: '/historial', element: <HistoryPage /> },
     ],
   },

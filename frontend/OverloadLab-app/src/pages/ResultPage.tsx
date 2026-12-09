@@ -36,7 +36,7 @@ export function ResultPage() {
           </section>
         </main>
         <footer className="result-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
-          <Link className="btn-primary elev-3 label-lg" to="/">Volver a Hoy</Link>
+          <Link className="btn-primary elev-3 label-lg" to="/inicio">Volver a Hoy</Link>
         </footer>
       </div>
     )
@@ -144,7 +144,7 @@ export function ResultPage() {
       </main>
 
       <footer className="result-dock sticky bottom-0 -mx-4 border-t border-outline-variant bg-surface px-4 pt-3 pb-4">
-        <Link className="btn-primary elev-3 label-lg" to="/">Volver a Hoy</Link>
+        <Link className="btn-primary elev-3 label-lg" to="/inicio">Volver a Hoy</Link>
       </footer>
     </div>
   )
