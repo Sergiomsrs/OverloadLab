@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AppHeader } from '../app/AppHeader'
 import { useSaveDraft, useSaveSession, useTrainingData } from '../app/hooks'
 import { trainingRepository } from '../data/local/localStorageRepository'
@@ -188,13 +188,11 @@ function TodayWorkout(props: {
 
   return (
     <div className="flex min-h-[calc(100vh-40px)] flex-col">
-      <AppHeader sticky subtitle={`${levelLabel} · Sesión ${sessionPosition}/${sessionTotal}`}>
-        <button type="button" className="app-header-action" onClick={() => navigate('/inicio')}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <span>Salir</span>
-        </button>
+      <AppHeader
+        sticky
+        subtitle={`${levelLabel} · Sesión ${sessionPosition}/${sessionTotal}`}
+        contextActions={<Link className="app-header-menu-item" to="/inicio">Volver a Hoy</Link>}
+      >
         <button
           type="button"
           className="app-header-icon-action"

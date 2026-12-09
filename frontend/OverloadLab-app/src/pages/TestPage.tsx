@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { AppHeader } from '../app/AppHeader'
 import { useSaveTest, useTrainingData } from '../app/hooks'
 import { getLevels, levelForReps } from '../domain/program/program'
 
@@ -29,15 +30,7 @@ export function TestPage() {
 
   return (
     <div className="test-page">
-      <header className="test-header">
-        <div className="test-brand">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <span className="headline-md">Rutina</span>
-        </div>
-        <span className="label-sm text-outline">Paso 1 de 1</span>
-      </header>
+      <AppHeader bleed subtitle="Test inicial · Paso 1 de 1" />
 
       <main className="test-main">
         <section className="test-intro">

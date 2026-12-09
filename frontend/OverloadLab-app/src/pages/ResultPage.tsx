@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { AppHeader } from '../app/AppHeader'
 import { useTrainingData } from '../app/hooks'
 import { getLevel, getWorkout } from '../domain/program/program'
 import { formatLocalDate } from '../lib/date'
@@ -26,6 +27,7 @@ export function ResultPage() {
   if (!last || last.kind !== 'session') {
     return (
       <div className="result-page">
+        <AppHeader bleed subtitle="Resultados" />
         <main className="result-main">
           <section className="result-card card elev-1 p-6">
             <ResultIcon success={false} />
@@ -77,12 +79,9 @@ export function ResultPage() {
 
   return (
     <div className="result-page">
-      <header className="result-header">
-        <span className="label-sm num text-outline">
-          Nivel {lastLevel.order} · Sesión {lastWorkoutIndex + 1} de {lastLevel.workouts.length}
-        </span>
+      <AppHeader bleed subtitle={`Nivel ${lastLevel.order} · Sesión ${lastWorkoutIndex + 1} de ${lastLevel.workouts.length}`}>
         <span className={success ? 'result-badge is-success' : 'result-badge is-error'}>{badgeLabel}</span>
-      </header>
+      </AppHeader>
 
       <main className="result-main">
         <section aria-labelledby="result-title">

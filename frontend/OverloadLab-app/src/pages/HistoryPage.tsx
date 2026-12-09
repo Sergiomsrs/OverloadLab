@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { AppHeader } from '../app/AppHeader'
 import { useTrainingData } from '../app/hooks'
 import { getLevel, getLevels, getWorkout } from '../domain/program/program'
 import type { TrainingEvent } from '../domain/progression/types'
@@ -52,19 +53,11 @@ export function HistoryPage() {
 
   return (
     <div className="history-page">
-      <header className="history-header">
-        <div className="history-brand">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <span className="headline-md">Rutina</span>
-        </div>
-        <span className="history-level-pill">
-          {currentLevel && levelRange
-            ? `Nivel ${currentLevel.order} · ${levelRange}`
-            : 'Sin nivel asignado'}
-        </span>
-      </header>
+      <AppHeader
+        subtitle={currentLevel && levelRange
+          ? `Progreso · Nivel ${currentLevel.order} · ${levelRange}`
+          : 'Progreso · Sin nivel asignado'}
+      />
 
       <main className="history-main">
         {error && (

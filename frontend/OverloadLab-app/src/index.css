@@ -100,9 +100,6 @@
   .app-content { @apply flex-1; }
 
   .history-page { @apply flex min-h-full flex-col; }
-  .history-header { @apply flex items-center justify-between gap-2 px-4 pb-3; }
-  .history-brand { @apply flex min-w-0 items-center gap-2 text-accent; }
-  .history-level-pill { @apply shrink-0 rounded-full border border-outline-variant bg-surface-container-high px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.3px] text-on-surface; }
   .history-main { @apply grid flex-1 grid-cols-1 content-start gap-6 px-4 py-4; }
   .history-progress-card { @apply flex flex-col gap-5; }
   .history-level-progress { @apply flex gap-1; }
@@ -128,16 +125,28 @@
   .home-page { @apply flex min-h-full flex-col; }
   .app-header { @apply flex min-h-[44px] items-center justify-between gap-2 px-4 pb-2; }
   .app-header.is-sticky { @apply sticky top-0 z-10; background: var(--color-surface); }
-  .app-header-brand { @apply flex min-w-0 items-center gap-2; }
+  .app-header.is-bleed { margin-right: -1rem; margin-left: -1rem; }
+  .app-header-brand { @apply flex min-w-0 cursor-pointer items-center gap-2; list-style: none; }
+  .app-header-brand::-webkit-details-marker { display: none; }
+  .app-header-brand::marker { content: ''; }
+  .app-header-brand:focus-visible { outline: 2px solid #FF7847; outline-offset: 3px; border-radius: 12px; }
   .app-header-avatar { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-[12px] font-semibold tracking-[0.7px] text-accent; }
   .app-header-copy { @apply flex min-w-0 flex-col; }
   .app-header-subtitle { @apply truncate text-[11px] font-semibold uppercase tracking-[0.4px] text-outline; }
+  .app-header-menu { @apply relative min-w-0; }
+  .app-header-menu-chevron { @apply flex-none text-outline transition-transform; }
+  .app-header-menu[open] .app-header-menu-chevron { transform: rotate(180deg); }
+  .app-header-brand:hover .app-header-menu-chevron { color: var(--color-on-surface); }
   .app-header-actions { @apply flex flex-none items-center gap-1; }
   .app-header-action { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] px-3 text-[12px] font-semibold uppercase tracking-[0.7px] text-on-surface-variant transition-colors; }
   .app-header-action:hover { color: var(--color-on-surface); background: var(--color-surface-container); }
   .app-header-icon-action { @apply inline-flex h-[44px] w-[44px] flex-none items-center justify-center rounded-[12px] text-on-surface-variant transition-colors; }
   .app-header-icon-action:hover { color: var(--color-on-surface); background: var(--color-surface-container); }
-  .app-header-action:focus-visible, .app-header-icon-action:focus-visible, .home-history-link:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
+  .app-header-action:focus-visible, .app-header-icon-action:focus-visible, .app-header-menu-item:focus-visible, .home-history-link:focus-visible { outline: 2px solid #FF7847; outline-offset: 2px; }
+  .app-header-menu-popover { @apply absolute left-0 z-30 min-w-[216px] rounded-[12px] border border-outline-variant bg-surface-container p-1; top: calc(100% + 8px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+  .app-header-menu-item { @apply flex min-h-[44px] items-center rounded-[8px] px-3 text-[14px] font-medium text-on-surface-variant transition-colors; }
+  .app-header-menu-item:hover { color: var(--color-on-surface); background: var(--color-surface-container-high); }
+  .app-header-menu-divider { @apply my-1 border-t border-outline-variant; }
   .home-main { @apply grid flex-1 grid-cols-1 content-start gap-6 px-4 py-4; }
   .home-intro { @apply flex flex-col gap-1; }
   .home-status-card { @apply flex flex-col gap-5; }
@@ -296,8 +305,6 @@
   .today-dock .btn-primary { @apply gap-2; }
 
   .test-page { @apply flex min-h-[calc(100vh-40px)] flex-col; }
-  .test-header { @apply flex items-center justify-between gap-2 px-4 pt-4 pb-2; }
-  .test-brand { @apply flex min-w-0 items-center gap-2 text-accent; }
   .test-main { @apply flex flex-1 flex-col justify-center gap-6 px-4 py-6; }
   .test-intro { @apply flex flex-col gap-2; }
   .test-counter { @apply flex flex-col items-center gap-3 p-6; }
@@ -307,7 +314,6 @@
   .test-dock .btn-primary { @apply gap-2; }
 
   .result-page { @apply flex min-h-[calc(100vh-40px)] flex-col; }
-  .result-header { @apply flex items-center justify-between gap-3 px-4 pt-4 pb-2; }
   .result-badge { @apply rounded-full px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.3px]; }
   .result-badge.is-success { color: #4ADE80; background: rgba(34, 197, 94, 0.10); }
   .result-badge.is-error { color: #F87171; background: rgba(239, 68, 68, 0.10); }
