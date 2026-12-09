@@ -163,16 +163,16 @@
   .landing-title { @apply text-on-surface; font-family: var(--font-display); font-size: clamp(56px, 12vw, 88px); line-height: 0.94; letter-spacing: -1.5px; font-weight: 800; }
   .landing-title span { color: var(--color-primary); }
   .landing-description { @apply max-w-[520px]; font-size: 16px; line-height: 26px; }
-  .landing-cta { @apply w-auto gap-3 px-6; }
+  .landing-cta { @apply gap-3 px-6; width: max-content; max-width: 100%; }
   .landing-note { @apply text-[12px] leading-5 text-outline; }
   .landing-visual { @apply relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[24px] border border-outline-variant bg-surface-container-low; }
   .landing-visual-glow { @apply absolute h-56 w-56 rounded-full; background: rgba(255, 90, 31, 0.13); filter: blur(72px); }
-  .landing-progress-card { @apply relative z-[1] flex w-[min(82%,340px)] flex-col gap-4 rounded-[16px] p-6; }
+  .landing-progress-card { @apply relative z-[1] flex flex-col gap-4 rounded-[16px] p-6; width: min(82%, 340px); }
   .landing-visual-number { font-family: var(--font-display); font-size: 72px; line-height: 0.9; font-weight: 800; color: var(--color-accent); }
   .landing-visual-title { @apply text-[18px] font-semibold text-on-surface; }
   .landing-visual-track { @apply h-2 overflow-hidden rounded-full bg-surface-container-high; }
   .landing-visual-track span { @apply block h-full w-1/3 rounded-full bg-primary; }
-  .landing-orbit { @apply absolute rounded-full border border-outline-variant; }
+  .landing-orbit { @apply absolute z-0 rounded-full border border-outline-variant; pointer-events: none; }
   .landing-orbit-one { @apply h-[260px] w-[260px]; }
   .landing-orbit-two { @apply h-[380px] w-[380px]; }
   .landing-steps { @apply flex flex-col gap-5 py-10; }
