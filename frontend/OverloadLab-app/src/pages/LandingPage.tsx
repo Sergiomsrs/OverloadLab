@@ -70,18 +70,11 @@ export function LandingPage() {
             </div>
 
             <div className="landing-visual" aria-hidden="true">
-              <div className="landing-visual-glow" />
-              <div className="landing-progress-card elev-2">
-                <span className="label-sm text-outline">El siguiente paso</span>
-                <span className="landing-visual-number">01</span>
-                <span className="landing-visual-title">Empieza a tu nivel</span>
-                <div className="landing-visual-track">
-                  <span />
-                </div>
-                <span className="body-md muted">Cada repetición cuenta.</span>
+              <img className="landing-visual-image" src="/images/recurso_manos_en_suelo.webp" alt="" />
+              <div className="landing-visual-caption">
+                <span className="landing-visual-eyebrow">01 · TU SIGUIENTE PASO</span>
+                <span className="landing-visual-title">Empieza a tu nivel.</span>
               </div>
-              <span className="landing-orbit landing-orbit-one" />
-              <span className="landing-orbit landing-orbit-two" />
             </div>
           </section>
 
