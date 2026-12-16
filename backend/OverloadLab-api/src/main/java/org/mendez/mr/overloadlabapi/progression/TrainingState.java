@@ -9,6 +9,7 @@ public record TrainingState(
         int attempt,
         LocalDate availableFrom,
         boolean canTrainToday,
+        boolean canTrainBeforeAvailableFrom,
         LocalDate lastEventDate
 ) {
 }

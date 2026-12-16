@@ -37,6 +37,7 @@ class ComputeStateTest {
         assertEquals(1, state.attempt());
         assertEquals(MONDAY, state.availableFrom());
         assertTrue(state.canTrainToday());
+        assertTrue(state.canTrainBeforeAvailableFrom());
     }
 
     @Test
@@ -104,6 +105,18 @@ class ComputeStateTest {
                 session(MONDAY, "lt5-D1", false)
         ), WEDNESDAY, config);
         assertTrue(onWednesday.canTrainToday());
+    }
+
+    @Test
+    void exposesWhetherTrainingBeforeAvailableFromIsAllowed() {
+        ProgressionConfig strict = new ProgressionConfig(null, false);
+        TrainingState state = compute.compute(List.of(
+                test(MONDAY, 0),
+                session(MONDAY, "lt5-D1", false)
+        ), TUESDAY, strict);
+
+        assertFalse(state.canTrainToday());
+        assertFalse(state.canTrainBeforeAvailableFrom());
     }
 
     @Test

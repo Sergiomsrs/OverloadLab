@@ -43,7 +43,7 @@ export function LandingPage() {
             <BrandMark />
             <span className="headline-md">OverloadLab</span>
           </Link>
-          <Link className="app-header-action" to="/inicio">
+          <Link className="app-header-action" to="/login">
             Acceder
             <ArrowRightIcon />
           </Link>
@@ -62,7 +62,7 @@ export function LandingPage() {
                 Un plan progresivo de flexiones que se adapta a tu nivel. Entrena con constancia,
                 sigue tu evolución y supera tu siguiente reto.
               </p>
-              <Link className="btn-primary elev-3 label-lg landing-cta" to="/inicio">
+              <Link className="btn-primary elev-3 label-lg landing-cta" to="/login">
                 Acceder a OverloadLab
                 <ArrowRightIcon />
               </Link>

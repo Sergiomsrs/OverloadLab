@@ -80,19 +80,27 @@ public class TrainingService {
     public TestResponse registerTest(UUID userId, TestRequest request) {
         AppUser user = requireUser(userId);
         Level level = program.levelForReps(request.reps());
-        LocalDate takenOn = request.takenOn() == null ? LocalDate.now(clock) : request.takenOn();
+        LocalDate today = LocalDate.now(clock);
+        LocalDate takenOn = request.takenOn() == null ? today : request.takenOn();
+        if (takenOn.isAfter(today)) {
+            throw new IllegalArgumentException("La fecha del test no puede ser futura");
+        }
 
         TestResult result = new TestResult(user, takenOn, request.reps(), level.id(), clock.instant());
         tests.save(result);
 
-        StateResponse state = buildState(userId, LocalDate.now(clock));
+        StateResponse state = buildState(userId, today);
         return new TestResponse(result.getId(), takenOn, request.reps(), level.id(), level.order(), state);
     }
 
     @Transactional
     public SessionResponse saveSession(UUID userId, SessionRequest request) {
         AppUser user = requireUser(userId);
-        LocalDate doneOn = request.doneOn() == null ? LocalDate.now(clock) : request.doneOn();
+        LocalDate today = LocalDate.now(clock);
+        LocalDate doneOn = request.doneOn() == null ? today : request.doneOn();
+        if (doneOn.isAfter(today)) {
+            throw new IllegalArgumentException("La fecha de la sesion no puede ser futura");
+        }
         String workoutId = request.workoutId();
         Workout workout = program.getWorkout(workoutId);
 
@@ -105,6 +113,11 @@ public class TrainingService {
         }
         if (!current.workoutId().equals(workoutId)) {
             throw new ConflictException("La sesion que toca es " + current.workoutId());
+        }
+        if (!progressionProperties.allowTrainBeforeAvailableFrom()
+                && current.availableFrom() != null
+                && doneOn.isBefore(current.availableFrom())) {
+            throw new ConflictException("Aun no puedes entrenar. Disponible desde " + current.availableFrom());
         }
 
         List<SetRequest> inputSets = request.sets() == null ? List.of() : request.sets();

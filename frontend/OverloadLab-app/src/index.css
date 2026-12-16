@@ -180,6 +180,12 @@
   .landing-shell { @apply mx-auto flex min-h-screen w-full max-w-[920px] flex-col pt-0 pb-6 sm:border-x sm:border-outline-variant; }
   .landing-brand { @apply flex items-center gap-2; }
   .landing-mark { @apply flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-[12px] font-semibold tracking-[0.7px] text-accent; }
+  .login-shell { @apply mx-auto flex min-h-screen w-full max-w-[920px] flex-col sm:border-x sm:border-outline-variant; }
+  .login-main { @apply mx-auto flex w-full max-w-[472px] flex-1 flex-col justify-center gap-5 px-4 py-8; }
+  .login-intro { @apply flex flex-col gap-2; }
+  .login-form { @apply flex flex-col gap-4; }
+  .login-field { @apply flex flex-col gap-2; }
+  .login-note { @apply text-center text-[12px] leading-5 text-outline; }
   .landing-footer-link:focus-visible { outline: 2px solid #FF7847; outline-offset: 3px; }
   .landing-hero { @apply grid items-center gap-6 px-4 py-8; }
   .landing-copy { @apply flex flex-col items-start gap-5; }

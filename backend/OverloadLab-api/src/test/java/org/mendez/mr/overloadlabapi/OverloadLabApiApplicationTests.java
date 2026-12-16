@@ -5,17 +5,14 @@ import org.mendez.mr.overloadlabapi.auth.AuthService;
 import org.mendez.mr.overloadlabapi.auth.dto.LoginRequest;
 import org.mendez.mr.overloadlabapi.auth.dto.RegisterRequest;
 import org.mendez.mr.overloadlabapi.common.exception.ConflictException;
+import org.mendez.mr.overloadlabapi.config.ProgressionProperties;
 import org.mendez.mr.overloadlabapi.training.TrainingService;
 import org.mendez.mr.overloadlabapi.training.dto.SessionRequest;
 import org.mendez.mr.overloadlabapi.training.dto.SetRequest;
 import org.mendez.mr.overloadlabapi.training.dto.TestRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.context.ActiveProfiles;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -29,18 +26,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @ActiveProfiles("test")
-@Testcontainers(disabledWithoutDocker = true)
 class OverloadLabApiApplicationTests {
-
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
 
     @Autowired
     private AuthService authService;
 
     @Autowired
     private TrainingService trainingService;
+
+    @Autowired
+    private ProgressionProperties progressionProperties;
 
     private static final LocalDate MONDAY = LocalDate.of(2026, 1, 5);
     private static final LocalDate WEDNESDAY = MONDAY.plusDays(2);
@@ -56,6 +51,7 @@ class OverloadLabApiApplicationTests {
         var test = trainingService.registerTest(userId, new TestRequest(0, MONDAY));
         assertEquals("lt5", test.assignedLevelId());
         assertEquals("lt5-D1", trainingService.getState(userId).workoutId());
+        assertTrue(test.state().canTrainBeforeAvailableFrom());
 
         var session = trainingService.saveSession(userId, new SessionRequest(
                 "lt5-D1",
@@ -102,6 +98,29 @@ class OverloadLabApiApplicationTests {
                 MONDAY,
                 List.of(new SetRequest(1, 2))
         )));
+    }
+
+    @Test
+    void rejectsFutureDates() {
+        UUID userId = registerUser();
+        LocalDate future = LocalDate.now().plusDays(2);
+
+        assertThrows(IllegalArgumentException.class, () -> trainingService.registerTest(userId, new TestRequest(0, future)));
+    }
+
+    @Test
+    void rejectsTrainingBeforeAvailableWhenPolicyDisabled() {
+        UUID userId = registerUser();
+        trainingService.registerTest(userId, new TestRequest(0, MONDAY));
+        trainingService.saveSession(userId, new SessionRequest("lt5-D1", MONDAY, List.of(new SetRequest(1, 1))));
+
+        if (!progressionProperties.allowTrainBeforeAvailableFrom()) {
+            assertThrows(ConflictException.class, () -> trainingService.saveSession(userId, new SessionRequest(
+                    "lt5-D1",
+                    MONDAY.plusDays(1),
+                    List.of(new SetRequest(1, 2))
+            )));
+        }
     }
 
     private UUID registerUser() {

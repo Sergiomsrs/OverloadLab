@@ -122,7 +122,8 @@ public class ComputeState {
                 ? status == TrainingStatus.IN_PROGRESS
                 : !today.isBefore(availableFrom);
 
-        return new TrainingState(status, levelId, workoutId, attempt, availableFrom, canTrainToday, lastEventDate);
+        return new TrainingState(status, levelId, workoutId, attempt, availableFrom, canTrainToday,
+                config.allowTrainBeforeAvailableFrom(), lastEventDate);
     }
 
     private static Instant createdAt(TrainingEvent event) {

@@ -7,9 +7,11 @@ import { TodayPage } from '../pages/TodayPage'
 import { ResultPage } from '../pages/ResultPage'
 import { HistoryPage } from '../pages/HistoryPage'
 import { LandingPage } from '../pages/LandingPage'
+import { LoginPage } from '../pages/LoginPage'
 
 export const router = createBrowserRouter([
   { path: '/', element: <LandingPage /> },
+  { path: '/login', element: <LoginPage /> },
   {
     element: <Layout />,
     children: [
