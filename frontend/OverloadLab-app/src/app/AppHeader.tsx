@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { clearAuth, getToken } from '../data/api/authStorage'
 
 type AppHeaderProps = {
   children?: ReactNode
@@ -9,6 +10,8 @@ type AppHeaderProps = {
 }
 
 export function AppHeader({ children, contextActions, subtitle, sticky = false }: AppHeaderProps) {
+  const navigate = useNavigate()
+
   return (
     <header className={`app-header${sticky ? ' is-sticky' : ''}`}>
       <details className="app-header-menu">
@@ -26,6 +29,15 @@ export function AppHeader({ children, contextActions, subtitle, sticky = false }
           {contextActions}
           {contextActions && <div className="app-header-menu-divider" />}
           <Link className="app-header-menu-item" to="/">Salir a la landing</Link>
+          {getToken() && (
+            <button
+              type="button"
+              className="app-header-menu-item"
+              onClick={() => { clearAuth(); navigate('/login', { replace: true }) }}
+            >
+              Cerrar sesión
+            </button>
+          )}
         </div>
       </details>
       {children && (

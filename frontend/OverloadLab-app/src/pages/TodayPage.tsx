@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { AppHeader } from '../app/AppHeader'
 import { useSaveDraft, useSaveSession, useTrainingData } from '../app/hooks'
-import { trainingRepository } from '../data/local/localStorageRepository'
+import { trainingRepository } from '../data/api/apiTrainingRepository'
 import { getLevel } from '../domain/program/program'
 import type { SetLog } from '../domain/progression/types'
 import type { Workout } from '../domain/program/types'
@@ -15,15 +15,23 @@ function formatClock(total: number): string {
 }
 
 export function TodayPage() {
-  const { state, workout, level, today, isLoading } = useTrainingData()
+  const { state, workout, level, today, isLoading, error, refetch } = useTrainingData()
   if (isLoading) return <p className="today-state body-md muted">Cargando...</p>
+  if (!state) {
+    return (
+      <section className="today-state card elev-1">
+        <p className="body-md text-error-text">{(error as Error | null)?.message ?? 'No se pudo cargar el estado.'}</p>
+        <button type="button" className="btn-secondary min-h-[44px]" onClick={() => void refetch()}>Reintentar</button>
+      </section>
+    )
+  }
   if (state.status === 'NO_TEST') {
     return <section className="today-state card elev-1"><p className="body-md muted">Primero haz el test inicial.</p></section>
   }
   if (state.status === 'MAINTENANCE' || !workout || !state.levelId || !state.workoutId) {
     return <section className="today-state card elev-success"><p className="label-sm text-success-text">Mantenimiento</p><h2 className="headline-lg mt-2">Programa completado</h2></section>
   }
-  const levelData = getLevel(state.levelId)
+  const levelData = level ?? getLevel(state.levelId)
   const workoutIndex = levelData.workouts.findIndex((item) => item.id === workout.id)
   const total = levelData.workouts.length
   const position = workoutIndex >= 0 ? workoutIndex + 1 : 1
@@ -155,8 +163,8 @@ function TodayWorkout(props: {
       if (!ok) return
     }
 
-    await saveSession.mutateAsync({ date: today, workoutId: workout.id, levelId, sets })
-    navigate('/resultado')
+    const result = await saveSession.mutateAsync({ date: today, workoutId: workout.id, sets })
+    navigate('/resultado', { state: { result, sets, date: today, workoutId: workout.id, levelId } })
   }
 
   const primaryActionLabel = canSaveComplete

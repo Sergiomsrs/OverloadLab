@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { AppHeader } from '../app/AppHeader'
-import { useTrainingData } from '../app/hooks'
-import { getLevel, getLevels, getProgram } from '../domain/program/program'
-import { formatLocalDate } from '../lib/date'
+import { useHistory, useTrainingData } from '../app/hooks'
+import { getLevels } from '../domain/program/program'
+import type { ApiHistoryItem } from '../data/api/types'
 
 function formatShortDate(date: string): string {
   const [, month, day] = date.split('-').map(Number)
@@ -14,7 +14,6 @@ function relativeDate(date: string, today: string): string {
   const elapsedDays = Math.floor(
     (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`)) / 86_400_000,
   )
-
   if (elapsedDays <= 0) return 'hoy'
   if (elapsedDays === 1) return 'ayer'
   return `hace ${elapsedDays} días`
@@ -37,32 +36,24 @@ function HistoryIcon() {
 }
 
 export function HomePage() {
-  const { state, workout, events, today, isLoading, error, refetch } = useTrainingData()
+  const { state, workout, today, isLoading, error, refetch } = useTrainingData()
+  const { events } = useHistory()
   const levels = getLevels()
-  const tests = events
-    .filter((event) => event.kind === 'test')
-    .sort((a, b) => a.date.localeCompare(b.date))
-  const firstTest = tests[0]
-  const latestTest = tests[tests.length - 1]
+  const tests = events.filter((event): event is ApiHistoryItem => event.kind === 'test')
+  const firstTest = tests[tests.length - 1]
+  const latestTest = tests[0]
   const sessions = events.filter((event) => event.kind === 'session')
-  const totalReps = sessions.reduce(
-    (total, session) => total + session.sets.reduce((sum, set) => sum + set.repsDone, 0),
-    0,
-  )
-  const levelData = state.levelId ? getLevel(state.levelId) : null
+  const totalReps = sessions.reduce((total, session) => total + (session.totalReps ?? 0), 0)
+  const levelData = state?.level ?? null
   const totalWorkouts = levelData?.workouts.length ?? 0
   const workoutIndex = levelData && workout
     ? levelData.workouts.findIndex((item) => item.id === workout.id)
     : -1
   const position = workoutIndex >= 0 ? workoutIndex + 1 : 0
-  const isMaintenance = state.status === 'MAINTENANCE'
-  const isInProgress = state.status === 'IN_PROGRESS'
-  const blocked = isInProgress && !state.canTrainToday
-  const progress = isMaintenance
-    ? 100
-    : totalWorkouts > 0
-      ? Math.round((position / totalWorkouts) * 100)
-      : 0
+  const isMaintenance = state?.status === 'MAINTENANCE'
+  const isInProgress = state?.status === 'IN_PROGRESS'
+  const blocked = isInProgress && !state?.canTrainToday
+  const progress = isMaintenance ? 100 : totalWorkouts > 0 ? Math.round((position / totalWorkouts) * 100) : 0
   const range = levelData
     ? `${levelData.test_min}${levelData.test_max === null ? '+' : `–${levelData.test_max}`}`
     : ''
@@ -107,9 +98,7 @@ export function HomePage() {
                 {isMaintenance ? 'Reto completado' : isInProgress ? 'Reto activo' : 'Empieza aquí'}
               </span>
               <h1 id="home-title" className="headline-lg text-on-surface">
-                {isMaintenance
-                  ? 'Plan completado · Flexiones'
-                  : `Plan ${levels.length} Niveles · Flexiones`}
+                {isMaintenance ? 'Plan completado · Flexiones' : `Plan ${levels.length} Niveles · Flexiones`}
               </h1>
               <p className="body-md muted">
                 {firstTest
@@ -130,11 +119,7 @@ export function HomePage() {
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="home-level">
-                      {isMaintenance
-                        ? 'Completado'
-                        : levelData
-                          ? `Nivel ${String(levelData.order).padStart(2, '0')}`
-                          : 'Tu primer test'}
+                      {isMaintenance ? 'Completado' : levelData ? `Nivel ${String(levelData.order).padStart(2, '0')}` : 'Tu primer test'}
                     </p>
                     <p className="body-md muted mt-1">
                       {isMaintenance
@@ -145,9 +130,7 @@ export function HomePage() {
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className={isMaintenance ? 'stat-lg num text-success-text' : 'stat-lg num text-accent'}>
-                      {progress}%
-                    </span>
+                    <span className={isMaintenance ? 'stat-lg num text-success-text' : 'stat-lg num text-accent'}>{progress}%</span>
                     <span className="label-sm text-outline">del plan</span>
                   </div>
                 </div>
@@ -155,20 +138,11 @@ export function HomePage() {
                 {(levelData || (isInProgress && workout)) && (
                   <div className="home-cycle-group">
                     {levelData && (
-                      <div
-                        className="home-cycle"
-                        role="img"
-                        aria-label={isMaintenance ? 'Programa completado' : `Ciclo actual: sesión ${position} de ${totalWorkouts}`}
-                      >
+                      <div className="home-cycle" role="img" aria-label={isMaintenance ? 'Programa completado' : `Ciclo actual: sesión ${position} de ${totalWorkouts}`}>
                         {levelData.workouts.map((item, index) => {
                           const done = isMaintenance || index + 1 < position
                           const current = !isMaintenance && index + 1 === position
-                          return (
-                            <span
-                              key={item.id}
-                              className={`home-cycle-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`}
-                            />
-                          )
+                          return <span key={item.id} className={`home-cycle-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`} />
                         })}
                       </div>
                     )}
@@ -182,17 +156,13 @@ export function HomePage() {
 
                 <footer>
                   {isMaintenance ? (
-                    <Link className="btn-primary elev-3 label-lg" to="/test">
-                      Repetir test <ArrowRightIcon />
-                    </Link>
+                    <Link className="btn-primary elev-3 label-lg" to="/test">Repetir test <ArrowRightIcon /></Link>
                   ) : isInProgress ? (
                     <Link className="btn-primary elev-3 label-lg" to="/hoy">
                       {blocked ? 'Ver sesión' : 'Ir a entrenar hoy'} <ArrowRightIcon />
                     </Link>
                   ) : (
-                    <Link className="btn-primary elev-3 label-lg" to="/test">
-                      Hacer test inicial <ArrowRightIcon />
-                    </Link>
+                    <Link className="btn-primary elev-3 label-lg" to="/test">Hacer test inicial <ArrowRightIcon /></Link>
                   )}
                 </footer>
               </article>
@@ -211,9 +181,7 @@ export function HomePage() {
                   <span className="label-sm text-outline">Última máxima</span>
                   <div>
                     <span className="stat-lg num text-success-text">{latestTest?.reps ?? '—'}</span>
-                    <p className="body-md muted mt-1">
-                      {latestTest ? relativeDate(latestTest.date, today) : 'Sin test registrado'}
-                    </p>
+                    <p className="body-md muted mt-1">{latestTest ? relativeDate(latestTest.date, today) : 'Sin test registrado'}</p>
                   </div>
                 </article>
               </section>
@@ -232,9 +200,7 @@ export function HomePage() {
               <span className="label-sm text-outline">
                 {restDays !== undefined
                   ? `Descanso entre sesiones: ${restDays} ${restDays === 1 ? 'día' : 'días'}`
-                  : isMaintenance
-                    ? getProgram().maintenance.label
-                    : 'Completa el test para empezar'}
+                  : isMaintenance ? (state?.maintenance?.label ?? 'Mantenimiento') : 'Completa el test para empezar'}
               </span>
               <span className="label-sm num text-on-surface-variant">
                 {sessions.length} {sessions.length === 1 ? 'sesión' : 'sesiones'}

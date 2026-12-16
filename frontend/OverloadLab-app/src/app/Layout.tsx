@@ -7,7 +7,7 @@ export function Layout() {
   const pathname = useLocation().pathname
   const isHome = pathname === '/inicio'
   const isHistory = pathname === '/historial'
-  const levelLabel = level?.label ?? (state.levelId ? `Nivel ${state.levelId}` : 'Sin nivel')
+  const levelLabel = level?.label ?? (state?.levelId ? `Nivel ${state.levelId}` : 'Sin nivel')
 
   return (
     <AppBackground>

@@ -24,8 +24,12 @@ export function TestPage() {
       return
     }
     setError('')
-    await saveTest.mutateAsync({ date: today, reps })
-    navigate('/hoy')
+    try {
+      await saveTest.mutateAsync({ date: today, reps })
+      navigate('/hoy')
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : 'No se pudo guardar el test')
+    }
   }
 
   return (
@@ -61,7 +65,7 @@ export function TestPage() {
               onClick={() => setReps((value) => value + 1)}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 5v14m-7-7h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M12 5v14m-7-7h14m-7-7v14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
           </div>

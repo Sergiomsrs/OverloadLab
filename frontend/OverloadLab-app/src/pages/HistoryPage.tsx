@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { AppHeader } from '../app/AppHeader'
-import { useTrainingData } from '../app/hooks'
+import { useHistory, useTrainingData } from '../app/hooks'
 import { getLevel, getLevels, getWorkout } from '../domain/program/program'
-import type { TrainingEvent } from '../domain/progression/types'
+import type { ApiHistoryItem } from '../data/api/types'
 
 function formatShortDate(date: string): string {
   const [year, month, day] = date.split('-').map(Number)
@@ -14,28 +14,20 @@ function formatShortDate(date: string): string {
   }).format(new Date(Date.UTC(year, month - 1, day)))
 }
 
-function sortNewestFirst(a: TrainingEvent, b: TrainingEvent): number {
-  const byDate = b.date.localeCompare(a.date)
-  if (byDate !== 0) return byDate
-  if (a.kind !== b.kind) return a.kind === 'session' ? -1 : 1
-  return b.id.localeCompare(a.id)
-}
-
 export function HistoryPage() {
-  const { events, state, isLoading, error, refetch } = useTrainingData()
+  const { state } = useTrainingData()
+  const { events, isLoading, error, refetch } = useHistory(0, 500)
   const [showAll, setShowAll] = useState(false)
   const levels = getLevels()
   const ordered = events
-    .filter((event) => event.kind === 'session' || event.kind === 'test')
-    .sort(sortNewestFirst)
   const visibleEvents = showAll ? ordered : ordered.slice(0, 4)
 
-  const currentLevel = state.levelId ? getLevel(state.levelId) : null
+  const currentLevel = state?.level ?? null
   const currentLevelOrder = currentLevel?.order ?? 0
   const totalLevels = levels.length
-  const progressLevel = state.status === 'MAINTENANCE' ? totalLevels : currentLevelOrder
+  const progressLevel = state?.status === 'MAINTENANCE' ? totalLevels : currentLevelOrder
   const progressPercent = totalLevels > 0 ? Math.round((progressLevel / totalLevels) * 100) : 0
-  const currentWorkoutIndex = state.workoutId && currentLevel
+  const currentWorkoutIndex = state?.workoutId && currentLevel
     ? currentLevel.workouts.findIndex((workout) => workout.id === state.workoutId)
     : -1
   const currentSession = currentWorkoutIndex >= 0 ? currentWorkoutIndex + 1 : 0
@@ -43,9 +35,9 @@ export function HistoryPage() {
   const levelRange = currentLevel
     ? `${currentLevel.test_min}${currentLevel.test_max === null ? '+' : `–${currentLevel.test_max}`}`
     : null
-  const statusLabel = state.status === 'MAINTENANCE'
+  const statusLabel = state?.status === 'MAINTENANCE'
     ? 'Mantenimiento'
-    : state.status === 'NO_TEST'
+    : !state || state.status === 'NO_TEST'
       ? 'Sin iniciar'
       : state.canTrainToday
         ? 'Listo hoy'
@@ -63,9 +55,7 @@ export function HistoryPage() {
         {error && (
           <div className="banner-error col-span-full flex items-center justify-between gap-4" role="alert">
             <p className="body-md">No se pudo cargar el historial.</p>
-            <button type="button" className="btn-secondary min-h-[44px]" onClick={() => void refetch()}>
-              Reintentar
-            </button>
+            <button type="button" className="btn-secondary min-h-[44px]" onClick={() => void refetch()}>Reintentar</button>
           </div>
         )}
 
@@ -82,35 +72,24 @@ export function HistoryPage() {
               <header className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="label-sm text-outline">Progreso general</span>
-                  <h1 id="progress-heading" className="headline-lg text-on-surface">
-                    Nivel {progressLevel} de {totalLevels}
-                  </h1>
+                  <h1 id="progress-heading" className="headline-lg text-on-surface">Nivel {progressLevel} de {totalLevels}</h1>
                 </div>
                 <span className="stat-lg num text-accent">{progressPercent}%</span>
               </header>
 
-              <div
-                className="history-level-progress"
-                role="img"
-                aria-label={`Progreso general: nivel ${progressLevel} de ${totalLevels}`}
-              >
+              <div className="history-level-progress" role="img" aria-label={`Progreso general: nivel ${progressLevel} de ${totalLevels}`}>
                 {levels.map((level) => {
-                  const done = state.status === 'MAINTENANCE' || level.order < currentLevelOrder
-                  const current = state.status === 'IN_PROGRESS' && level.order === currentLevelOrder
-                  return (
-                    <span
-                      key={level.id}
-                      className={`history-level-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`}
-                    />
-                  )
+                  const done = state?.status === 'MAINTENANCE' || level.order < currentLevelOrder
+                  const current = state?.status === 'IN_PROGRESS' && level.order === currentLevelOrder
+                  return <span key={level.id} className={`history-level-segment${done ? ' is-done' : ''}${current ? ' is-current' : ''}`} />
                 })}
               </div>
 
               <footer className="history-progress-footer">
                 <span className="body-md muted">
-                  {state.status === 'MAINTENANCE'
+                  {state?.status === 'MAINTENANCE'
                     ? 'Programa completado'
-                    : state.status === 'IN_PROGRESS'
+                    : state?.status === 'IN_PROGRESS'
                       ? `Ciclo actual: ${currentSession} de ${currentCycleTotal} sesiones`
                       : 'Haz el test inicial para empezar'}
                 </span>
@@ -125,16 +104,10 @@ export function HistoryPage() {
             <h2 id="history-heading" className="label-sm text-outline">Sesiones pasadas</h2>
             <div className="flex items-center gap-3">
               <span className="label-sm text-on-surface-variant">
-                {showAll || ordered.length === 0
-                  ? `${ordered.length} registros`
-                  : `Últimas ${Math.min(4, ordered.length)}`}
+                {showAll || ordered.length === 0 ? `${ordered.length} registros` : `Últimas ${Math.min(4, ordered.length)}`}
               </span>
               {ordered.length > 4 && (
-                <button
-                  type="button"
-                  className="history-toggle label-sm text-accent"
-                  onClick={() => setShowAll((value) => !value)}
-                >
+                <button type="button" className="history-toggle label-sm text-accent" onClick={() => setShowAll((value) => !value)}>
                   {showAll ? 'Ver últimas 4' : 'Ver todo'}
                 </button>
               )}
@@ -154,63 +127,62 @@ export function HistoryPage() {
             <div className="card elev-1">
               <p className="headline-md text-on-surface">Sin actividad todavía</p>
               <p className="body-md muted mt-2">Cuando completes el test o una sesión, aparecerán aquí.</p>
-              {state.status === 'NO_TEST' && (
-                <Link className="btn-primary elev-3 label-lg mt-4" to="/test">Hacer test inicial</Link>
-              )}
+              {(!state || state.status === 'NO_TEST') && <Link className="btn-primary elev-3 label-lg mt-4" to="/test">Hacer test inicial</Link>}
             </div>
           ) : (
             <div className="history-event-list">
-              {visibleEvents.map((event) => {
+              {visibleEvents.map((event: ApiHistoryItem) => {
                 if (event.kind === 'test') {
-                  const testLevel = getLevel(event.assignedLevelId)
+                  const testLevel = event.assignedLevelId ? getLevel(event.assignedLevelId) : null
                   return (
                     <article key={event.id} className="history-event card elev-1 px-4 py-3">
                       <div className="history-event-main">
                         <span className="history-event-dot is-test" aria-hidden="true" />
                         <div className="history-event-copy">
-                          <span className="body-md text-on-surface">
-                            {formatShortDate(event.date)} · Test inicial
-                          </span>
+                          <span className="body-md text-on-surface">{formatShortDate(event.date)} · Test inicial</span>
                           <span className="label-sm text-on-surface-variant">
-                            {event.reps} reps · Nivel {testLevel.order}
+                            {event.reps ?? 0} reps{testLevel ? ` · Nivel ${testLevel.order}` : ''}
                           </span>
                         </div>
                       </div>
                       <div className="history-event-total">
-                        <span className="stat-lg num text-accent">{event.reps}</span>
+                        <span className="stat-lg num text-accent">{event.reps ?? 0}</span>
                         <span className="label-sm text-on-surface-variant">reps</span>
                       </div>
                     </article>
                   )
                 }
 
-                const workout = getWorkout(event.workoutId)
-                const eventLevel = getLevel(event.levelId)
-                const workoutIndex = eventLevel.workouts.findIndex((item) => item.id === event.workoutId)
-                const totalWorkouts = eventLevel.workouts.length
-                const totalReps = event.sets.reduce((sum, set) => sum + set.repsDone, 0)
-                const breakdown = workout.sets.map((set) => {
-                  const completedSet = event.sets.find((item) => item.setNumber === set.n)
-                  return completedSet ? String(completedSet.repsDone) : '—'
-                }).join(' · ')
+                const workout = event.workoutId ? getWorkout(event.workoutId) : null
+                const eventLevel = event.levelId ? getLevel(event.levelId) : null
+                const workoutIndex = eventLevel && event.workoutId
+                  ? eventLevel.workouts.findIndex((item) => item.id === event.workoutId)
+                  : -1
+                const totalWorkouts = eventLevel?.workouts.length ?? 0
+                const totalReps = event.totalReps ?? 0
+                const breakdown = workout && event.sets
+                  ? workout.sets.map((set) => {
+                      const completedSet = event.sets?.find((item) => item.setNumber === set.n)
+                      return completedSet ? String(completedSet.repsDone) : '—'
+                    }).join(' · ')
+                  : ''
+                const passed = event.passed === true
 
                 return (
                   <article key={event.id} className="history-event card elev-1 px-4 py-3">
                     <div className="history-event-main">
-                      <span className={event.passed ? 'history-event-dot is-success' : 'history-event-dot is-error'} aria-hidden="true" />
+                      <span className={passed ? 'history-event-dot is-success' : 'history-event-dot is-error'} aria-hidden="true" />
                       <div className="history-event-copy">
                         <span className="body-md text-on-surface">
-                          {formatShortDate(event.date)} · Nivel {eventLevel.order} ({workoutIndex + 1}/{totalWorkouts})
+                          {formatShortDate(event.date)} · {eventLevel ? `Nivel ${eventLevel.order}` : 'Sesión'} ({workoutIndex + 1}/{totalWorkouts})
                         </span>
-                        <span className={event.passed ? 'label-sm text-on-surface-variant' : 'label-sm text-error-text'}>
-                          {breakdown}{event.passed ? '' : ' · Repetida'}
+                        <span className={passed ? 'label-sm text-on-surface-variant' : 'label-sm text-error-text'}>
+                          {breakdown}{passed ? '' : ' · Repetida'}
                         </span>
                       </div>
                     </div>
                     <div className="history-event-total">
-                      <span className={event.passed ? 'stat-lg num text-success-text' : 'stat-lg num text-outline'}>
-                        {totalReps}
-                      </span>
+                      <span className={passed ? 'stat-lg num text-success-text' : 'stat-lg num text-outline'}>{totalReps}</span>
                       <span className="label-sm text-on-surface-variant">total</span>
                     </div>
                   </article>

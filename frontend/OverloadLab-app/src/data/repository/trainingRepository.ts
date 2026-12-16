@@ -1,5 +1,6 @@
 import type { LocalDate } from '../../lib/date'
-import type { SessionEvent, SetLog, TestEvent, TrainingEvent } from '../../domain/progression/types'
+import type { ApiHistoryItem, ApiPageResponse, ApiTrainingState } from '../api/types'
+import type { SetLog } from '../../domain/progression/types'
 
 export interface NewTestInput {
   date: LocalDate
@@ -9,8 +10,6 @@ export interface NewTestInput {
 export interface NewSessionInput {
   date: LocalDate
   workoutId: string
-  levelId: string
-  passed: boolean
   sets: SetLog[]
 }
 
@@ -21,10 +20,17 @@ export interface SessionDraft {
   amrapReps: number | null
 }
 
+export interface SessionResult {
+  sessionId: string
+  passed: boolean
+  state: ApiTrainingState
+}
+
 export interface TrainingRepository {
-  listEvents(): Promise<TrainingEvent[]>
-  saveTest(input: NewTestInput): Promise<TestEvent>
-  saveSession(input: NewSessionInput): Promise<SessionEvent>
+  getState(): Promise<ApiTrainingState>
+  getHistory(page: number, size: number): Promise<ApiPageResponse<ApiHistoryItem>>
+  saveTest(input: NewTestInput): Promise<ApiTrainingState>
+  saveSession(input: NewSessionInput): Promise<SessionResult>
   getDraft(): Promise<SessionDraft | null>
   saveDraft(draft: SessionDraft): Promise<void>
   clearDraft(): Promise<void>
