@@ -15,7 +15,7 @@ Alcance inicial: uso personal. Si la app gusta, se quiere poder escalar a más u
 ### 1.1 Alcance por fases
 
 - **Fase 1 (actual): documentación + frontend.** Frontend funcional de principio a fin **sin backend**. Sin autenticación. Persistencia local en el navegador.
-- **Fase 2 (más adelante): API + base de datos.** API en Spring Boot desplegada en VPS y Postgres en Supabase (con Supabase Auth). No se crea código de backend, esquemas SQL ni integración con Supabase hasta que el autor lo pida.
+- **Fase 2 (más adelante): API + base de datos.** API en Spring Boot y Postgres desplegados en el mismo VPS (Postgres levantado con Dokploy, red interna de Docker). Autenticación propia: el backend emite y valida sus propios JWT. No se crea código de backend hasta que el autor lo pida.
 
 Para que el paso a la fase 2 sea barato:
 - El acceso a datos va detrás de una interfaz (`TrainingRepository`). En fase 1 la implementación guarda en almacenamiento local del navegador; en fase 2 será una implementación que llame a la API.
@@ -135,43 +135,44 @@ Decisiones de fase 1:
 - La UI permite registrar antes de `availableFrom` pero muestra aviso.
 - Los valores provisionales (p. ej. política de aviso por descanso) se centralizan en configuración/constantes, no repartidos por el código.
 
-### 5.2 Fase 2 (objetivo, no implementar ahora)
+### 5.2 Fase 2 (implementada: API Spring Boot)
 
 ```mermaid
 flowchart LR
-    R[React SPA] -- "JWT de Supabase Auth" --> API[Spring Boot API]
-    R -- "login" --> SA[Supabase Auth]
-    API -- "JDBC" --> DB[(Postgres en Supabase)]
+    R[React SPA] -- "JWT propio" --> API[Spring Boot API]
+    R -- "login / registro" --> API
+    API -- "JDBC" --> DB[(Postgres en el VPS · Dokploy)]
 ```
 
 | Pieza | Responsabilidad |
 |---|---|
 | **React** | Interfaz, temporizador de descanso, estado de la sesión en curso. |
-| **Spring Boot** | Reglas de progresión, validación, API. Es lo único que escribe en la BD. |
-| **Supabase** | Postgres y autenticación. |
+| **Spring Boot** | Autenticación, reglas de progresión, validación y API. Es lo único que escribe en la BD. |
+| **Postgres (Dokploy)** | Persistencia del historial y de los usuarios. |
 
-Decisiones previstas para fase 2:
+Decisiones de fase 2:
 
-- **Backend Spring Boot** (dependencias mínimas: Web, Data JPA, Security resource server, Flyway, Validation).
+- **Backend Spring Boot** (Web, Data JPA, Security, Flyway, Validation, JWT propio).
 - **El programa vive en el backend** como el JSON en el classpath (en git), cargado al arrancar y servido por la API. No hay tablas de programa.
 - **El estado se deriva del historial**, no se guarda. No hay tabla `training_state`.
 - **Los registros guardan copia de los objetivos** (`target_reps`, `min_reps`) para que corregir el programa no reescriba el historial.
 - **La sesión en curso vive en el front** y se envía en **una sola petición al terminar**. El backend recalcula `passed` y no se fía del cliente.
-- **Auth:** Supabase Auth en el front (`supabase-js`); Spring Boot valida el JWT como resource server (JWKS) y toma `user_id` del `sub`.
-- **Despliegue:** Spring Boot en VPS; front estático bajo el mismo dominio, con proxy de `/api`.
+- **Auth:** login y registro en Spring Boot; el backend emite JWT (HS256) y los valida en cada petición. `user_id` sale del `sub` del token.
+- **Despliegue:** Spring Boot y Postgres en el mismo VPS mediante Dokploy; front estático bajo el mismo dominio, con proxy de `/api`.
 
-### 5.3 Notas de Supabase con Spring (fase 2)
+### 5.3 Notas de despliegue con Dokploy (fase 2)
 
-- La conexión directa a la BD es solo IPv6. Si el VPS no tiene IPv6, usar el pooler en modo sesión. Si se usa el modo transacción, añadir `prepareThreshold=0` a la URL JDBC.
-- El backend se salta RLS, pero Supabase expone por su API REST las tablas del esquema `public`. **Activar RLS en todas las tablas sin políticas** para que con la anon key no se lea nada.
-- Migraciones con Flyway.
+- La API y Postgres se levantan como servicios en Dokploy y se comunican por la **red interna de Docker** (hostname del servicio, puerto 5432). No es necesario exponer Postgres públicamente.
+- El esquema y las migraciones los controla **Flyway** al arrancar la API.
+- Configurar credenciales y secretos (usuario/password de Postgres, `JWT_SECRET`) como variables de entorno en Dokploy; nunca en git.
 - Limitar la memoria de la JVM si el VPS se comparte: `-XX:MaxRAMPercentage=50` o un `-Xmx` fijo.
+- Hacer copias de seguridad periódicas del volumen de Postgres.
 
 ---
 
 ## 6. Modelo de datos (fase 2, Postgres — no implementar en fase 1)
 
-Todas las tablas llevan `user_id`. RLS activada sin políticas (§5.3).
+Todas las tablas de entrenamiento llevan `user_id` y el backend filtra siempre por el usuario autenticado.
 
 ```sql
 create table test_result (
@@ -349,6 +350,6 @@ Requisitos UX:
 1. Proyecto Spring Boot: cargar y validar `progresion_flexiones.json` al arrancar.
 2. Portar `computeState` a Java con tests equivalentes.
 3. Esquema en Flyway y repositorios.
-4. Endpoints y auth con el JWT de Supabase.
+4. Endpoints y auth con JWT propio emitido y validado por Spring Boot.
 5. Conectar frontend a la API mediante una implementación API de `TrainingRepository`.
 6. Después, si hace falta: mantenimiento detallado, gráficas de progreso, recordatorios.
